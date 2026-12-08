@@ -185,7 +185,9 @@
         "uid": "Event ID",
         "sequence": "Version",
         "rooms": "Rooms",
-        "color": "Colour"
+        "color": "Colour",
+        "reminders": "Reminders",
+        "reminder_minutes": "Minutes before"
       },
       "choice": {
         "visibility": {

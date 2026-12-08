@@ -186,7 +186,9 @@
         "uid": "Termin-ID",
         "sequence": "Version",
         "rooms": "Räume",
-        "color": "Farbe"
+        "color": "Farbe",
+        "reminders": "Erinnerungen",
+        "reminder_minutes": "Minuten vorher"
       },
       "choice": {
         "visibility": {
