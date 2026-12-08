@@ -102,6 +102,13 @@
                   "operator": "=",
                   "value": "room"
                 }
+              ],
+              [
+                {
+                  "field": "everyone",
+                  "operator": "=",
+                  "value": true
+                }
               ]
             ],
             "read": true,
@@ -165,6 +172,13 @@
                     "operator": "=",
                     "recipe": "user().id"
                   }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
+                  }
                 ]
               ]
             },
@@ -184,6 +198,13 @@
                     "operator": "=",
                     "recipe": "user().id"
                   }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
+                  }
                 ]
               ]
             },
@@ -201,6 +222,13 @@
                     "field": "calendar.editors.id",
                     "operator": "=",
                     "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
                   }
                 ]
               ]

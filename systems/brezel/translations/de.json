@@ -148,14 +148,17 @@
         "capacity": "Plätze",
         "equipment": "Ausstattung",
         "allow_conflicts": "Doppelbuchungen erlauben",
-        "booking_window_days": "Buchbar im Voraus (Tage)"
+        "booking_window_days": "Buchbar im Voraus (Tage)",
+        "holiday_region": "Feiertage für (Region)",
+        "everyone": "Für alle"
       },
       "choice": {
         "kind": {
           "personal": "Persönlich",
           "team": "Team",
           "room": "Raum",
-          "resource": "Ressource"
+          "resource": "Ressource",
+          "holidays": "Feiertage"
         }
       }
     },

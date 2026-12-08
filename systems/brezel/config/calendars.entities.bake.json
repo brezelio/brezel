@@ -1,0 +1,17 @@
+[
+  {
+    "resource_entity": "calendar_everyone",
+    "depends_on": "resource_module.calendars",
+    "policy": "detach",
+    "resource": {
+      "module": "calendars",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "Allgemein",
+        "kind": "team",
+        "color": "#2b8a3e",
+        "everyone": true
+      }
+    }
+  }
+]

@@ -147,14 +147,17 @@
         "capacity": "Seats",
         "equipment": "Equipment",
         "allow_conflicts": "Allow double bookings",
-        "booking_window_days": "Bookable ahead (days)"
+        "booking_window_days": "Bookable ahead (days)",
+        "holiday_region": "Holidays for (region)",
+        "everyone": "For everyone"
       },
       "choice": {
         "kind": {
           "personal": "Personal",
           "team": "Team",
           "room": "Room",
-          "resource": "Resource"
+          "resource": "Resource",
+          "holidays": "Public holidays"
         }
       }
     },
