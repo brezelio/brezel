@@ -135,7 +135,23 @@
                 ]
               ]
             },
-            "fields": true
+            "fields": {
+              "name": true,
+              "color": true,
+              "owner": true,
+              "kind": true,
+              "timezone": true,
+              "readers": true,
+              "editors": true,
+              "capacity": true,
+              "equipment": true,
+              "allow_conflicts": true,
+              "booking_window_days": true,
+              "holiday_region": true,
+              "everyone": {
+                "read": true
+              }
+            }
           },
           "events": {
             "read": {
