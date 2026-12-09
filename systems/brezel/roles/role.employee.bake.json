@@ -72,6 +72,184 @@
             "fields": true,
             "update": true,
             "delete": true
+          },
+          "calendars": {
+            "filter": [
+              [
+                {
+                  "field": "owner.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ],
+              [
+                {
+                  "field": "readers.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ],
+              [
+                {
+                  "field": "editors.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ],
+              [
+                {
+                  "field": "kind",
+                  "operator": "=",
+                  "value": "room"
+                }
+              ],
+              [
+                {
+                  "field": "everyone",
+                  "operator": "=",
+                  "value": true
+                }
+              ]
+            ],
+            "read": true,
+            "create": true,
+            "update": {
+              "filter": [
+                [
+                  {
+                    "field": "owner.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ]
+              ]
+            },
+            "delete": {
+              "filter": [
+                [
+                  {
+                    "field": "owner.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ]
+              ]
+            },
+            "fields": {
+              "name": true,
+              "color": true,
+              "owner": true,
+              "kind": true,
+              "timezone": true,
+              "readers": true,
+              "editors": true,
+              "capacity": true,
+              "equipment": true,
+              "allow_conflicts": true,
+              "booking_window_days": true,
+              "holiday_region": true,
+              "everyone": {
+                "read": true
+              }
+            }
+          },
+          "events": {
+            "read": {
+              "filter": [
+                [
+                  {
+                    "field": "calendar.owner.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.editors.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.readers.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  },
+                  {
+                    "field": "visibility",
+                    "operator": "=",
+                    "value": "public"
+                  }
+                ],
+                [
+                  {
+                    "field": "attendees.attendee_user.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
+                  }
+                ]
+              ]
+            },
+            "create": true,
+            "update": {
+              "filter": [
+                [
+                  {
+                    "field": "calendar.owner.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.editors.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
+                  }
+                ]
+              ]
+            },
+            "delete": {
+              "filter": [
+                [
+                  {
+                    "field": "calendar.owner.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.editors.id",
+                    "operator": "=",
+                    "recipe": "user().id"
+                  }
+                ],
+                [
+                  {
+                    "field": "calendar.everyone",
+                    "operator": "=",
+                    "value": true
+                  }
+                ]
+              ]
+            },
+            "fields": true
           }
         }
       }
