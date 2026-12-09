@@ -14,7 +14,7 @@ Before writing, make sure you know the team name. If it's not specified, ask exp
 
 ## Sources
 Whenever possible, pull from available sources to get the information you need:
-- Cases and work items: what was completed, what is open and due next, what is blocked
+- Decisions and todos: what was completed, what is open and due next, what is blocked
 - The records in this Brezel system (find them with the entity tools): figures such as orders, revenue, tickets handled
 - Agent memory: team name, earlier 3Ps, recurring priorities
 - Files or attachments the user provides: notes, meeting minutes, reports

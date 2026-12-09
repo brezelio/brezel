@@ -11,7 +11,7 @@ Generate a polished status report for leadership or stakeholders. For risk matri
 ## Inputs
 
 - Period (weekly / monthly / quarterly) and the project or team; ask the user if unclear
-- Cases and work items: completed items, open and overdue items, upcoming milestones
+- Decisions and todos: completed items, open and overdue items, upcoming milestones
 - Relevant records in this Brezel system (find them with the entity tools) for KPIs
 - Notes, meeting minutes or files the user provides for decisions and blockers
 
@@ -61,4 +61,4 @@ Generate a polished status report for leadership or stakeholders. For risk matri
 1. **Lead with the headline** — Busy leaders read the first 3 lines. Make them count.
 2. **Be honest about risks** — Surfacing issues early builds trust. Surprises erode it.
 3. **Make decisions easy** — For each decision needed, provide context and a recommendation.
-4. **Flag at-risk items** — Point out overdue or blocked cases and work items explicitly.
+4. **Flag at-risk items** — Point out overdue or blocked decisions and todos explicitly.

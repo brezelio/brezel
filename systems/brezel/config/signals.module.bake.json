@@ -1,7 +1,7 @@
 [
   {
     "resource_module": "signals",
-    "depends_on": "resource_module.signal_sources",
+    "depends_on": "resource_module.channels",
     "resource": {
       "identifier": "signals",
       "title": "signal_identifier",
@@ -11,7 +11,8 @@
           {
             "identifier": "Signals",
             "options": {
-              "case_module": "cases"
+              "case_module": "cases",
+              "source_module": "channels"
             }
           }
         ]

@@ -220,7 +220,7 @@ Based on the classification, recommend the appropriate next step:
 
 For YELLOW and RED classifications:
 - Identify the specific person or role that should review (if the organization has defined routing rules)
-- Offer to record the triage result on the counterparty or contract record in this Brezel system and to create a case or work item for the reviewer — only when the user asks
+- Offer to record the triage result on the counterparty or contract record in this Brezel system and to create a todo for the reviewer — only when the user asks
 - Include a brief summary of issues suitable for the reviewer to quickly understand the key points
 - If the organization has a standard form NDA, recommend sending it as a counterproposal for RED-classified NDAs
 

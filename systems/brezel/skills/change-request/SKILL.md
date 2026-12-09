@@ -11,7 +11,7 @@ Create a structured change request with impact analysis, risk assessment, and ro
 ## Inputs
 
 - The change description from the user or files the user provides
-- Affected records, users and processes in this Brezel system (find them with the entity tools) and related cases and work items
+- Affected records, users and processes in this Brezel system (find them with the entity tools) and related decisions and todos
 - Ask the user for approvers, timelines and anything missing
 
 ## Change Management Framework
@@ -101,7 +101,7 @@ Apply the assess-plan-execute-sustain framework when building the request:
 
 ## Follow-up
 
-- Offer to track the implementation steps as cases and work items.
+- Offer to track the implementation steps as todos (`create_todo`).
 - Draft stakeholder notifications for the communication plan; send nothing without the user's approval.
 
 ## Tips

@@ -30,11 +30,11 @@ Under 150 words, in the sender's voice (from example emails the user shared or a
 
 ## Step 4 - Internal summary
 
-Team format: account, stage/amount (from the Brezel records when available), TL;DR, key points, risks, next steps split us/them. Provide it as paste-ready text, or post it where the user asks if the system offers that (e.g. as a note on the record or a case).
+Team format: account, stage/amount (from the Brezel records when available), TL;DR, key points, risks, next steps split us/them. Provide it as paste-ready text, or post it where the user asks if the system offers that (e.g. as a note on the record or a decision).
 
 ## Step 5 - Record updates (propose, apply, verify)
 
-Propose the update set with the reason and transcript citation per field: next step, stage (if progression is warranted), amount, expected close date, an activity entry, and follow-up tasks as cases and work items. The user sees each value and its citation first. Apply the ones the user accepts (or all, if they say so) to the records in this Brezel system and confirm each change. When changes are not possible, give the same set as a checklist.
+Propose the update set with the reason and transcript citation per field: next step, stage (if progression is warranted), amount, expected close date, an activity entry, and follow-up tasks as todos (`create_todo`). The user sees each value and its citation first. Apply the ones the user accepts (or all, if they say so) to the records in this Brezel system and confirm each change. When changes are not possible, give the same set as a checklist.
 
 ## Step 6 - Output
 

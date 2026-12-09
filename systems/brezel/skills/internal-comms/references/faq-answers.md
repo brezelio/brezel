@@ -12,7 +12,7 @@ Areas that may be interesting: recent company events (new management, new locati
 Use the sources available where communication and work happen:
 - Questions the user collected or forwards (from team chat, email or meetings)
 - Files or attachments the user provides: announcements, policies, process descriptions, meeting minutes
-- The records in this Brezel system (find them with the entity tools) and cases and work items, where they answer a question factually
+- The records in this Brezel system (find them with the entity tools) and decisions and todos, where they answer a question factually
 - Agent memory: previously answered questions and official answers
 
 ## Formatting

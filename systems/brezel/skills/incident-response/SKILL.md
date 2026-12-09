@@ -2,7 +2,7 @@
 name: incident-response
 description: Run an incident response workflow — triage, communicate, mitigate and write a blameless postmortem. Use when something important is down or broken ("we have an incident", "production is down"), when an alert needs a severity assessment, when a status update is due mid-incident, or when writing a postmortem after resolution.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/engineering/skills/incident-response/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash-command usage and connector placeholders, mapped incident tracking to Brezel cases and work items, added a GDPR note for personal data breaches. -->
+<!-- Based on anthropics/knowledge-work-plugins/engineering/skills/incident-response/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash-command usage and connector placeholders, mapped incident tracking to Brezel decisions and todos, added a GDPR note for personal data breaches. -->
 
 # Incident Response
 
@@ -123,7 +123,7 @@ If personal data may have been exposed, lost or accessed without authorization, 
 
 ## Working With Brezel
 
-- **Tracking**: Track the incident as a case, and the mitigation steps and postmortem action items as work items attached to it. Look for related existing cases and work items first so you do not create duplicates.
+- **Tracking**: Track the incident as a decision, and the mitigation steps and postmortem action items as todos attached to it. Look for related existing decisions and todos first so you do not create duplicates.
 - **Evidence**: Use the records in this Brezel system (find them with the entity tools) and files or attachments the user provides (logs, alert screenshots, exports from a monitoring or ticket system) to build the timeline. Do not guess metrics you cannot see — ask the user.
 - **Communication**: Draft status updates and customer messages for the user to send; ask the user before anything is sent externally.
 - **Durable learnings**: Store lasting facts (e.g. known failure modes, escalation contacts the user confirmed) in agent memory, not one-off incident details.

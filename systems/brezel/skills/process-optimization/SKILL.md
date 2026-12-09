@@ -11,7 +11,7 @@ Analyze existing processes and recommend improvements.
 ## Inputs
 
 - The user's description of the process, existing process documents or files the user provides
-- Where available, the records in this Brezel system (find them with the entity tools) and cases and work items to measure real throughput, waiting times and rework
+- Where available, the records in this Brezel system (find them with the entity tools) and decisions and todos to measure real throughput, waiting times and rework
 - Ask the user for missing steps, owners and timings
 
 ## Analysis Framework

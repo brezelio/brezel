@@ -1,0 +1,31 @@
+[
+  {
+    "resource_entity": "skill_plc_conversion",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "SPS-Code portieren",
+        "key": "plc-conversion",
+        "description": "Überträgt SPS-Logik zwischen Sprachen, Dialekten und Austauschformaten (z. B. AWL nach SCL, KOP nach ST, SCL nach TwinCAT/CODESYS/Logix, 61131-3 nach 61499, PLCopen XML, SimaticML, .TcPOU, L5X) und achtet dabei auf gleiches Verhalten pro Zyklus.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-conversion/SKILL.md')}",
+        "files": [],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/convert",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Anleitung beschreibt die Übertragung von SPS-Logik zwischen Sprachen und Plattformen und betont Verhaltensgleichheit, Tests und Freigabe vor dem Einsatz. Es fallen keine schädlichen oder verdeckten Anweisungen auf.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:30:44+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:30:44+00:00"
+        }
+      }
+    }
+  }
+]

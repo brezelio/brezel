@@ -124,7 +124,7 @@ If the user does not say which type of review they need, ask the user.
 ## Using Brezel Data
 
 - Pull employee details, role information, prior reviews and agreed goals from the records in this Brezel system (find them with the entity tools).
-- Use completed cases and work items from the review period as concrete evidence of contributions.
+- Use completed decisions and todos from the review period as concrete evidence of contributions.
 - Use files the user provides (e.g. notes, feedback, earlier review documents) and ask the user for anything missing.
 
 ## Local Framework

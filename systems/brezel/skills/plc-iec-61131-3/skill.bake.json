@@ -1,0 +1,41 @@
+[
+  {
+    "resource_entity": "skill_plc_iec_61131_3",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "IEC 61131-3 und PLCopen",
+        "key": "plc-iec-61131-3",
+        "description": "Nachschlagewerk zu IEC 61131-3 (Ausgaben 2, 3 und 4) und PLCopen: Sprachen ST, AWL, KOP, FUP und AS, POUs und OOP, Datentypen und Variablen, Standardfunktionen und -bausteine, Tasks sowie PLCopen-Programmierrichtlinien, Motion- und Safety-Bausteine.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-iec-61131-3/SKILL.md')}",
+        "files": [
+          { "path": "references/data-types-and-variables.md", "content": "${file('skills/plc-iec-61131-3/references/data-types-and-variables.md')}" },
+          { "path": "references/editions.md", "content": "${file('skills/plc-iec-61131-3/references/editions.md')}" },
+          { "path": "references/instruction-list.md", "content": "${file('skills/plc-iec-61131-3/references/instruction-list.md')}" },
+          { "path": "references/ladder-and-fbd.md", "content": "${file('skills/plc-iec-61131-3/references/ladder-and-fbd.md')}" },
+          { "path": "references/plcopen-guidelines.md", "content": "${file('skills/plc-iec-61131-3/references/plcopen-guidelines.md')}" },
+          { "path": "references/pous-oop-config.md", "content": "${file('skills/plc-iec-61131-3/references/pous-oop-config.md')}" },
+          { "path": "references/sfc.md", "content": "${file('skills/plc-iec-61131-3/references/sfc.md')}" },
+          { "path": "references/standard-library.md", "content": "${file('skills/plc-iec-61131-3/references/standard-library.md')}" },
+          { "path": "references/structured-text.md", "content": "${file('skills/plc-iec-61131-3/references/structured-text.md')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/iec-61131-3",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Dateien bieten eine fachliche Referenz zu IEC 61131-3 und PLCopen für PLC-Code. Es fallen keine Anweisungen auf, die Daten exfiltrieren, Schutzmaßnahmen umgehen oder Systeme ohne Zustimmung verändern sollen.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:30:58+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:30:58+00:00"
+        }
+      }
+    }
+  }
+]

@@ -310,7 +310,7 @@ Everything above produces drafts and a calendar. Publishing happens in the user'
 
 1. **Deliver drafts for approval** — never publish or schedule anything without an explicit go-ahead from the user.
 2. **Hand over a ready-to-schedule calendar** — date, time, platform, final text, hashtags, visual brief, link.
-3. **Track the plan** — offer to create cases and work items for production and publishing steps, with owners and due dates.
+3. **Track the plan** — offer to create todos for production and publishing steps, with assignees and due dates.
 4. **Close the loop** — ask the user for post-level stats (exports or screenshots) and feed real engagement data back into the timing and format decisions instead of guessing. Store lasting learnings in agent memory.
 
 ---

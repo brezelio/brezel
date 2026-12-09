@@ -1,0 +1,50 @@
+[
+    {
+        "resource_entity": "playbook_org_chart",
+        "depends_on": "resource_module.playbook",
+        "policy": "detach",
+        "resource": {
+            "module": "playbook",
+            "client": "${resource_client.global}",
+            "fields": {
+                "title": "Organigramm ist eingebaut",
+                "body": "Abteilungen, Personen und KI-Kollegen stehen im Organigramm (Module `departments` und `organization_assignments`, Personen in `users`). Fragen zu Zuständigkeiten, Vorgesetzten und Teams werden dort beantwortet. Wird mehr gebraucht, werden diese Module erweitert, nicht neu gebaut.",
+                "status": "active",
+                "source": "template",
+                "sort_order": 10
+            }
+        }
+    },
+    {
+        "resource_entity": "playbook_decisions",
+        "depends_on": "resource_module.playbook",
+        "policy": "detach",
+        "resource": {
+            "module": "playbook",
+            "client": "${resource_client.global}",
+            "fields": {
+                "title": "Erst entscheiden, dann umsetzen",
+                "body": "Eingehende Anfragen werden zu Entscheidungen (`cases`). Umgesetzt wird erst nach der Freigabe durch einen Menschen; ein abgelehnter Vorschlag wird nicht trotzdem umgesetzt.",
+                "status": "active",
+                "source": "template",
+                "sort_order": 20
+            }
+        }
+    },
+    {
+        "resource_entity": "playbook_knowledge",
+        "depends_on": "resource_module.playbook",
+        "policy": "detach",
+        "resource": {
+            "module": "playbook",
+            "client": "${resource_client.global}",
+            "fields": {
+                "title": "Wo Wissen hingehört",
+                "body": "Wie eine wiederkehrende Aufgabe erledigt wird, steht in einer Fähigkeit (`skills`). Wie das Unternehmen zusammenarbeitet, wer was entscheidet und welches Modul wofür da ist, steht in diesem Playbook.",
+                "status": "active",
+                "source": "template",
+                "sort_order": 30
+            }
+        }
+    }
+]

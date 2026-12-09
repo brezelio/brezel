@@ -296,7 +296,7 @@ Issues that improve the position but can be conceded strategically:
 
 - Recommend the appropriate approval path based on contract type and risk level (e.g. standard approval, management, external counsel), using the approval rules from the playbook or company context.
 - Note any required approvals based on contract value or risk flags.
-- Offer to record the review result on the contract or counterparty record in this Brezel system and to create cases and work items for open negotiation points or deadlines (e.g. renewal notice dates) — only when the user asks.
+- Offer to record the review result on the contract or counterparty record in this Brezel system and to create todos for open negotiation points or deadlines (e.g. renewal notice dates) — only when the user asks.
 
 ## Output Format
 

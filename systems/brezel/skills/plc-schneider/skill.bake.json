@@ -1,0 +1,38 @@
+[
+  {
+    "resource_entity": "skill_plc_schneider",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "Schneider Electric (Machine Expert / Control Expert)",
+        "key": "plc-schneider",
+        "description": "Programmiert Schneider-Electric-Steuerungen: EcoStruxure Machine Expert (Modicon M241/M251/M262), Control Expert (M340/M580 inkl. HSBY und Safety), Machine Expert – Basic (M221) und Automation Expert. Behandelt Tasks und Watchdogs, Remanenz beim Download, Online-Change, OPC UA, Modbus, Diagnose und Austauschdateien (XEF/XSY/PLCopenXML).",
+        "category": "automation",
+        "instructions": "${file('skills/plc-schneider/SKILL.md')}",
+        "files": [
+          { "path": "references/control-expert.md", "content": "${file('skills/plc-schneider/references/control-expert.md')}" },
+          { "path": "references/exchange-files.md", "content": "${file('skills/plc-schneider/references/exchange-files.md')}" },
+          { "path": "references/machine-expert-communication.md", "content": "${file('skills/plc-schneider/references/machine-expert-communication.md')}" },
+          { "path": "references/machine-expert-diagnostics.md", "content": "${file('skills/plc-schneider/references/machine-expert-diagnostics.md')}" },
+          { "path": "references/machine-expert-platform.md", "content": "${file('skills/plc-schneider/references/machine-expert-platform.md')}" },
+          { "path": "references/modbus.md", "content": "${file('skills/plc-schneider/references/modbus.md')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/schneider",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Dateien bieten technische Hinweise zur Schneider-PLC-Programmierung, Diagnose, Kommunikation und Inbetriebnahme. Es finden sich keine klar schädlichen Anweisungen; Downloads und Änderungen an laufenden Maschinen sind ausdrücklich an eine Zustimmung gebunden.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:14+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:14+00:00"
+        }
+      }
+    }
+  }
+]

@@ -11,7 +11,7 @@ Ideally it includes the following attributes:
 ## Sources
 Use what is available, and tell the user if the result would be better with more material:
 
-- Cases and work items: milestones reached, projects completed or started
+- Decisions and todos: milestones reached, projects completed or started
 - The records in this Brezel system (find them with the entity tools): new customers, orders, events, key figures the company is happy to share internally
 - Agent memory: recurring newsletter structure, earlier issues, company priorities
 - Files or attachments the user provides: announcements from management, meeting minutes, all-hands notes, plans for the upcoming quarter

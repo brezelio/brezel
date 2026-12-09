@@ -71,12 +71,14 @@
         "assistant": "Assistant",
         "assistant_advanced": "Advanced",
         "capabilities": "Capabilities",
-        "rights_and_tech": "Rights & technology"
+        "rights_and_tech": "Rights & technology",
+        "channels": "Channels"
       },
       "headlines": {
         "profile": "Profile",
         "agent": "Agent",
-        "rights": "Rights"
+        "rights": "Rights",
+        "channels": "Channels"
       }
     },
     "dashboard": {
@@ -84,6 +86,45 @@
     },
     "cases": {
       "title": "Decisions"
+    },
+    "todos": {
+      "title": "To-dos",
+      "tabs": {
+        "board": "Board",
+        "list": "List"
+      },
+      "fields": {
+        "title": "Title",
+        "details": "Details",
+        "assignee": "Assignee",
+        "status": "Status",
+        "priority": "Priority",
+        "due_at": "Due",
+        "decision": "Decision",
+        "waits_for": "Waiting on",
+        "requested_by": "Requested by",
+        "lease": "Rights",
+        "result": "Result",
+        "agent_run_id": "Agent run",
+        "source_key": "Source",
+        "trace": "Trace"
+      },
+      "choice": {
+        "status": {
+          "proposed": "Awaiting approval",
+          "open": "Open",
+          "in_progress": "In progress",
+          "waiting": "Waiting on",
+          "done": "Done",
+          "failed": "Failed",
+          "cancelled": "Cancelled"
+        },
+        "priority": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      }
     },
     "agent_schedules": {
       "title": "Agent schedules",
@@ -133,6 +174,17 @@
     },
     "skills": {
       "title": "Skills"
+    },
+    "playbook": {
+      "title": "Playbook"
+    },
+    "departments": {
+      "headlines": {
+        "channels": "Channels"
+      }
+    },
+    "channels": {
+      "title": "Channels"
     },
     "calendars": {
       "title": "Calendars",

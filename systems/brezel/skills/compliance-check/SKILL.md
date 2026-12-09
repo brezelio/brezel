@@ -59,7 +59,7 @@ Check the records of this Brezel system and agent memory for context (e.g. exist
 [Areas where external counsel or specialist review is advised]
 ```
 
-Offer to create cases and work items for the recommended actions and approvals — only when the user asks.
+Offer to create todos for the recommended actions and approvals — only when the user asks.
 
 ## Privacy Regulation Overview
 
@@ -177,7 +177,7 @@ When a data subject request is received:
    - Use reasonable verification measures proportionate to the sensitivity of the data
    - Do not require excessive documentation
 
-4. **Log the request** (e.g. as a case in this Brezel system):
+4. **Log the request** (e.g. as a decision in this Brezel system):
    - Date received
    - Request type
    - Requester identity
@@ -233,7 +233,7 @@ Maintain awareness of developments in:
 1. **Follow regulatory authority communications** (official announcements, newsletters; use web search where available)
 2. **Track relevant legal publications** for analysis of new developments
 3. **Review industry association updates** for sector-specific guidance
-4. **Maintain a regulatory calendar** of known upcoming deadlines, effective dates, and compliance milestones (e.g. as cases and work items with due dates)
+4. **Maintain a regulatory calendar** of known upcoming deadlines, effective dates, and compliance milestones (e.g. as todos with due dates)
 5. **Brief the legal team** on material developments that affect the organization's processing activities
 
 ### Escalation Criteria

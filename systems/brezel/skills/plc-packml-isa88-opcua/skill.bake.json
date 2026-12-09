@@ -1,0 +1,31 @@
+[
+  {
+    "resource_entity": "skill_plc_packml_isa88_opcua",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "PackML, ISA-88 und OPC UA",
+        "key": "plc-packml-isa88-opcua",
+        "description": "Strukturiert Maschinen- und Prozesssteuerungen nach PackML (Zustandsmodell, Betriebsarten, PackTags) und ISA-88/IEC 61512 (physisches und prozedurales Modell, Phasen, Rezepte) und tauscht SPS-Daten per OPC UA mit SCADA, MES oder Cloud aus (PLCopen-Informationsmodell, Client-FBs, Variablenfreigabe je Hersteller).",
+        "category": "automation",
+        "instructions": "${file('skills/plc-packml-isa88-opcua/SKILL.md')}",
+        "files": [],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/packml-isa88-opcua",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Datei bietet technische Hinweise zu PackML-, ISA-88- und OPC-UA-Implementierungen für PLC-Systeme. Sie empfiehlt kuratierte, standardmäßig schreibgeschützte Schnittstellen und enthält keine auffälligen schädlichen Anweisungen.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:07+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:07+00:00"
+        }
+      }
+    }
+  }
+]

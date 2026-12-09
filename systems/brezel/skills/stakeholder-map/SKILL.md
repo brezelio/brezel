@@ -42,7 +42,7 @@ If the user provides files or attachments (org charts, project briefs, team list
 
 6. **Flag potential conflicts**: Identify stakeholders with competing interests and suggest alignment strategies.
 
-7. **Suggest next steps**: Offer to turn recurring communication duties into cases and work items, and to store the agreed stakeholder classification in agent memory if the user wants it kept.
+7. **Suggest next steps**: Offer to turn recurring communication duties into todos, and to store the agreed stakeholder classification in agent memory if the user wants it kept.
 
 Think step by step. Mark assumptions (e.g. a guessed power level) clearly so the user can correct them.
 

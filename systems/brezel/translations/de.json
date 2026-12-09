@@ -72,12 +72,14 @@
         "assistant": "Assistent",
         "assistant_advanced": "Erweitert",
         "capabilities": "Fähigkeiten",
-        "rights_and_tech": "Rechte & Technik"
+        "rights_and_tech": "Rechte & Technik",
+        "channels": "Kanäle"
       },
       "headlines": {
         "profile": "Profil",
         "agent": "Agent",
-        "rights": "Rechte"
+        "rights": "Rechte",
+        "channels": "Kanäle"
       }
     },
     "dashboard": {
@@ -85,6 +87,45 @@
     },
     "cases": {
       "title": "Entscheidungen"
+    },
+    "todos": {
+      "title": "Aufgaben",
+      "tabs": {
+        "board": "Board",
+        "list": "Liste"
+      },
+      "fields": {
+        "title": "Titel",
+        "details": "Details",
+        "assignee": "Zuständig",
+        "status": "Status",
+        "priority": "Priorität",
+        "due_at": "Fällig am",
+        "decision": "Entscheidung",
+        "waits_for": "Wartet auf",
+        "requested_by": "Angefragt von",
+        "lease": "Rechte",
+        "result": "Ergebnis",
+        "agent_run_id": "Agentenlauf",
+        "source_key": "Herkunft",
+        "trace": "Verlauf"
+      },
+      "choice": {
+        "status": {
+          "proposed": "Zur Freigabe",
+          "open": "Offen",
+          "in_progress": "In Arbeit",
+          "waiting": "Wartet",
+          "done": "Erledigt",
+          "failed": "Fehlgeschlagen",
+          "cancelled": "Abgebrochen"
+        },
+        "priority": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch"
+        }
+      }
     },
     "agent_schedules": {
       "title": "Agenten-Zeitpläne",
@@ -134,6 +175,17 @@
     },
     "skills": {
       "title": "Fähigkeiten"
+    },
+    "playbook": {
+      "title": "Playbook"
+    },
+    "departments": {
+      "headlines": {
+        "channels": "Kanäle"
+      }
+    },
+    "channels": {
+      "title": "Kanäle"
     },
     "calendars": {
       "title": "Kalender",

@@ -2,7 +2,7 @@
 name: close-management
 description: Plan and run the month-end close with task sequencing, dependencies, and status tracking. Use when planning the close calendar, tracking close progress, identifying blockers, or sequencing close activities by day.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/finance/skills/close-management/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed Claude-Code-only frontmatter, mapped status tracking to Brezel cases and work items, replaced US tax/equity items with local equivalents and added a DACH (HGB/GoBD) jurisdiction note. -->
+<!-- Based on anthropics/knowledge-work-plugins/finance/skills/close-management/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed Claude-Code-only frontmatter, mapped status tracking to Brezel todos, replaced US tax/equity items with local equivalents and added a DACH (HGB/GoBD) jurisdiction note. -->
 
 # Close Management
 
@@ -12,7 +12,7 @@ Month-end close checklist, task sequencing and dependencies, status tracking, an
 
 **Jurisdiction note:** You work for German/DACH companies. Apply the local framework (HGB, GoBD, German tax law, e.g. VAT advance returns (Umsatzsteuer-Voranmeldung) and their deadlines; IFRS only if the company reports under it) rather than US GAAP/SOX conventions. Where legal or tax specifics matter, flag them for the company's tax advisor (Steuerberater) or auditor instead of inventing rules. Many SMEs outsource bookkeeping to a tax advisor — ask the user which steps are done in-house.
 
-**Working in Brezel:** Track close tasks as cases and work items, look up source data in the records of this Brezel system (find them with the entity tools) or in files the user provides, keep the agreed close calendar and owners in agent memory, and ask the user when an owner, deadline or data point is unclear.
+**Working in Brezel:** Track close tasks as todos (`create_todo`) with owner and due date, look up source data in the records of this Brezel system (find them with the entity tools) or in files the user provides, keep the agreed close calendar and owners in agent memory, and ask the user when an owner, deadline or data point is unclear.
 ## Month-End Close Checklist
 
 ### Pre-Close (Last 2-3 Business Days of the Month)
@@ -138,7 +138,7 @@ To shorten the close:
 
 ### Close Status Dashboard
 
-Track each close task (ideally as a case or work item in Brezel) with the following attributes:
+Track each close task (ideally as a todo in Brezel) with the following attributes:
 
 | Task | Owner | Deadline | Status | Blocker | Notes |
 |------|-------|----------|--------|---------|-------|

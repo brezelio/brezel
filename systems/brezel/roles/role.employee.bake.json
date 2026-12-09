@@ -66,12 +66,149 @@
               }
             }
           },
+          "todos": {
+            "filter": [
+              [
+                {
+                  "field": "assignee.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ],
+              [
+                {
+                  "field": "requested_by.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ]
+            ],
+            "read": true,
+            "update": true,
+            "fields": {
+              "status": true,
+              "result": true,
+              "title": {
+                "read": true,
+                "write": false
+              },
+              "details": {
+                "read": true,
+                "write": false
+              },
+              "assignee": {
+                "read": true,
+                "write": false
+              },
+              "priority": {
+                "read": true,
+                "write": false
+              },
+              "due_at": {
+                "read": true,
+                "write": false
+              },
+              "decision": {
+                "read": true,
+                "write": false
+              },
+              "waits_for": {
+                "read": true,
+                "write": false
+              },
+              "requested_by": {
+                "read": true,
+                "write": false
+              },
+              "lease": {
+                "read": true,
+                "write": false
+              },
+              "agent_run_id": {
+                "read": true,
+                "write": false
+              }
+            }
+          },
           "files": {
             "create": true,
             "read": true,
             "fields": true,
             "update": true,
             "delete": true
+          },
+          "playbook": {
+            "read": true,
+            "fields": true
+          },
+          "channels": {
+            "filter": [
+              [
+                {
+                  "field": "owner_user.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ]
+            ],
+            "read": true,
+            "update": true,
+            "fields": {
+              "display_name": true,
+              "footer": true,
+              "receive_enabled": true,
+              "send_enabled": true,
+              "send_policy": true,
+              "name": {
+                "read": true,
+                "write": false
+              },
+              "type": {
+                "read": true,
+                "write": false
+              },
+              "address": {
+                "read": true,
+                "write": false
+              },
+              "owner_user": {
+                "read": true,
+                "write": false
+              },
+              "owner_department": {
+                "read": true,
+                "write": false
+              },
+              "is_default": {
+                "read": true,
+                "write": false
+              },
+              "status": {
+                "read": true,
+                "write": false
+              },
+              "last_polled_at": {
+                "read": true,
+                "write": false
+              },
+              "last_error": {
+                "read": true,
+                "write": false
+              }
+            }
+          },
+          "signals": {
+            "filter": [
+              [
+                {
+                  "field": "source.owner_user.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                }
+              ]
+            ],
+            "read": true,
+            "fields": true
           },
           "calendars": {
             "filter": [

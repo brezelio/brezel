@@ -1,0 +1,29 @@
+[
+    {
+        "resource_module": "channels",
+        "depends_on": "resource_module.departments",
+        "resource": {
+            "identifier": "channels",
+            "title": "name",
+            "icon": "mdi:forum-outline",
+            "options": {
+                "capabilities": [
+                    {
+                        "identifier": "CommunicationChannels",
+                        "options": {
+                            "owner_modules": {
+                                "user": "users",
+                                "department": "departments"
+                            },
+                            "secret_module": "secrets",
+                            "agent_owner_module": "users",
+                            "approver_module": "users",
+                            "approver_user_field": "id"
+                        }
+                    }
+                ]
+            },
+            "fields": []
+        }
+    }
+]

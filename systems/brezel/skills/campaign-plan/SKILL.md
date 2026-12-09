@@ -2,7 +2,7 @@
 name: campaign-plan
 description: Create a full marketing campaign brief with objectives, audience, messaging, channel strategy, content calendar and success metrics. Use when planning a product launch, lead generation push or awareness campaign, when a week-by-week content calendar with dependencies is needed, or when a marketing goal must be turned into a structured, executable plan.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/marketing/skills/campaign-plan/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash commands and connector placeholders, use Brezel company context, records and cases/work items, adapted examples to DACH, added notes on UWG §7 and GDPR for outreach. -->
+<!-- Based on anthropics/knowledge-work-plugins/marketing/skills/campaign-plan/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash commands and connector placeholders, use Brezel company context, records, decisions and todos, adapted examples to DACH, added notes on UWG §7 and GDPR for outreach. -->
 
 # Campaign Plan
 
@@ -220,4 +220,4 @@ Present the full campaign brief with clear headings. Afterwards, offer to:
 - Draft specific content pieces from the calendar
 - Prepare a competitive analysis to inform the messaging
 - Adjust the plan for a different budget or timeline
-- Turn the calendar into a case with work items per content piece and milestone (ask before creating them)
+- Turn the calendar into todos per content piece and milestone, each with an assignee and due date (ask before creating them)

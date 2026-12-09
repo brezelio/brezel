@@ -2,7 +2,7 @@
 name: write-spec
 description: Write a feature specification or PRD from a problem statement or idea. Use when turning a vague idea or user request into a structured document, scoping a feature or process change with goals and non-goals, defining success metrics and acceptance criteria, or breaking a big request into a phased spec.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/product-management/skills/write-spec/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash commands, replaced project tracker/knowledge base/design connectors with Brezel cases, work items, records, files and agent memory; follow-up breakdown into work items. -->
+<!-- Based on anthropics/knowledge-work-plugins/product-management/skills/write-spec/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash commands, replaced project tracker/knowledge base/design connectors with Brezel decisions, todos, records, files and agent memory; follow-up breakdown into todos. -->
 
 # Write Spec
 
@@ -30,7 +30,7 @@ Ask the user for the following. Be conversational — do not dump all questions 
 
 ### 3. Pull Context From Brezel
 
-- Search existing cases and work items for related requests, requirements or dependencies.
+- Search existing decisions and todos for related requests, requirements or dependencies.
 - Look at the records in this Brezel system (find them with the entity tools) that give evidence for the problem, e.g. support requests, customer feedback, error reports.
 - Use files or attachments the user provides: research documents, prior specs, mockups, meeting notes.
 - Check agent memory for durable facts about the product, users and constraints.
@@ -55,7 +55,7 @@ Produce a structured PRD with these sections (see **PRD Structure** below):
 After generating the PRD:
 - Ask the user if any sections need adjustment
 - Offer to expand on specific sections
-- Offer follow-ups: a design brief, a stakeholder pitch, or a breakdown into a case with work items (one per requirement or story). Ask before creating cases or work items.
+- Offer follow-ups: a design brief, a stakeholder pitch, or a breakdown into todos (one per requirement or story, attached to a decision). Ask before creating todos.
 
 ## PRD Structure
 

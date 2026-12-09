@@ -71,7 +71,7 @@ Splits ICE's Impact into two separate factors. Useful for larger teams that need
 
 ### Gathering Inputs
 
-- Pull the candidate items from the records in this Brezel system (find them with the entity tools), for example open cases and work items, customer requests, complaints or tickets, or from files or attachments the user provides.
+- Pull the candidate items from the records in this Brezel system (find them with the entity tools), for example open decisions and todos, customer requests, complaints or tickets, or from files or attachments the user provides.
 - Use real numbers where they exist (number of affected customers, order volume, ticket counts, revenue). Mark every estimated value as an estimate.
 - Ask the user for missing judgments (effort, strategic importance, weights) instead of inventing them.
 - Record agreed weights or scoring conventions in agent memory if the user wants them reused next time.

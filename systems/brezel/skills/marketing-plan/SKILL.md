@@ -45,11 +45,11 @@ Ask in small batches rather than one long questionnaire. Store durable facts the
 
 ### Phase 2 — Review (section by section)
 
-Present each section's draft and let the user approve, adjust, add observations or ask for more depth. Keep the approved sections; if the work spans several sessions, track progress as cases and work items so it can be resumed at the next unfinished section.
+Present each section's draft and let the user approve, adjust, add observations or ask for more depth. Keep the approved sections; if the work spans several sessions, track progress as todos so it can be resumed at the next unfinished section.
 
 ### Phase 3 — Finalize
 
-Compile all sections into the final document. Run a verification pass: internal cross-references (§N) are correct, numbers are consistent between sections, the brand voice from the strategic frame is respected, every assumption is labelled. Offer to create cases and work items for the 90-day roadmap.
+Compile all sections into the final document. Run a verification pass: internal cross-references (§N) are correct, numbers are consistent between sections, the brand voice from the strategic frame is respected, every assumption is labelled. Offer to create todos for the 90-day roadmap.
 
 ## The 13-section plan structure
 

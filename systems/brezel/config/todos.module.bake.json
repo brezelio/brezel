@@ -1,0 +1,26 @@
+[
+    {
+        "resource_module": "todos",
+        "depends_on": "resource_module.cases",
+        "resource": {
+            "identifier": "todos",
+            "title": "title",
+            "icon": "mdi:checkbox-marked-circle-outline",
+            "layouts": {
+                "index": "config/todos.layout.index"
+            },
+            "options": {
+                "capabilities": [
+                    {
+                        "identifier": "Todos",
+                        "options": {
+                            "case_module": "cases",
+                            "user_module": "users"
+                        }
+                    }
+                ]
+            },
+            "fields": []
+        }
+    }
+]

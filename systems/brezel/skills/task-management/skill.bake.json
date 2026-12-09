@@ -9,7 +9,7 @@
       "fields": {
         "name": "Aufgabenverwaltung",
         "key": "task-management",
-        "description": "Verwaltet Aufgaben und Zusagen als Fälle und Arbeitsschritte in Brezel und hält dauerhafte Fakten im Agentengedächtnis fest. Für Fragen nach offenen Aufgaben, neue oder erledigte Aufgaben und Wiedervorlagen.",
+        "description": "Verwaltet Aufgaben und Zusagen als Entscheidungen und Aufgaben in Brezel, vergibt Aufgaben an Menschen und KI-Kollegen und hält dauerhafte Fakten im Agentengedächtnis fest. Für Fragen nach offenen Aufgaben, neue, delegierte oder erledigte Aufgaben und Wiedervorlagen.",
         "category": "general",
         "instructions": "${file('skills/task-management/SKILL.md')}",
         "files": [],
@@ -18,7 +18,7 @@
         "active": true,
         "import_check": {
           "verdict": "ok",
-          "summary": "Die Skill organisiert Aufgaben als Brezel-Fälle und Arbeitspunkte und kann dauerhafte Fakten im Agentengedächtnis speichern. Aufgaben aus Gesprächen oder Zusammenfassungen sollen erst nach Bestätigung erfasst werden; sonst fällt nichts auf.",
+          "summary": "Die Skill organisiert Aufgaben als Brezel-Entscheidungen und Aufgaben, vergibt Aufgaben an Menschen und KI-Kollegen (mehr Rechte nur nach Freigabe) und kann dauerhafte Fakten im Agentengedächtnis speichern. Aufgaben aus Gesprächen oder Zusammenfassungen sollen erst nach Bestätigung erfasst werden; sonst fällt nichts auf.",
           "findings": [],
           "checked_at": "2026-11-25T14:32:05+00:00",
           "checked_by": "Kiwis & Brownies",

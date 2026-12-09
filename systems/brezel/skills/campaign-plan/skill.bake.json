@@ -18,7 +18,7 @@
         "active": true,
         "import_check": {
           "verdict": "ok",
-          "summary": "Die Skill erstellt strukturierte Marketing-Kampagnenpläne mit Zielgruppen, Kanälen, Zeitplan und Erfolgsmessung. Sie weist auf Einwilligungsfragen hin und verlangt eine Rückfrage, bevor Fälle oder Arbeitselemente angelegt werden; nichts Auffälliges gefunden.",
+          "summary": "Die Skill erstellt strukturierte Marketing-Kampagnenpläne mit Zielgruppen, Kanälen, Zeitplan und Erfolgsmessung. Sie weist auf Einwilligungsfragen hin und verlangt eine Rückfrage, bevor Aufgaben angelegt werden; nichts Auffälliges gefunden.",
           "findings": [],
           "checked_at": "2026-11-25T14:29:26+00:00",
           "checked_by": "Kiwis & Brownies",
