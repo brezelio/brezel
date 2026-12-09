@@ -145,20 +145,20 @@
         "timezone": "Zeitzone",
         "readers": "Lesen dürfen",
         "editors": "Bearbeiten dürfen",
-        "capacity": "Plätze",
-        "equipment": "Ausstattung",
-        "allow_conflicts": "Doppelbuchungen erlauben",
-        "booking_window_days": "Buchbar im Voraus (Tage)",
         "holiday_region": "Feiertage für (Region)",
-        "everyone": "Für alle"
+        "everyone": "Für alle",
+        "source_module": "Quelle: Modul",
+        "source_field": "Quelle: Datumsfeld",
+        "source_title": "Quelle: Titelfeld",
+        "source_filters": "Quelle: Filter",
+        "source_yearly": "Quelle: jedes Jahr"
       },
       "choice": {
         "kind": {
           "personal": "Persönlich",
           "team": "Team",
-          "room": "Raum",
-          "resource": "Ressource",
-          "holidays": "Feiertage"
+          "holidays": "Feiertage",
+          "source": "Quelle"
         }
       }
     },
@@ -188,7 +188,6 @@
         "meeting_url": "Link zum Online-Meeting",
         "uid": "Termin-ID",
         "sequence": "Version",
-        "rooms": "Räume",
         "color": "Farbe",
         "reminders": "Erinnerungen",
         "reminder_minutes": "Minuten vorher"

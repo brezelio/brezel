@@ -98,13 +98,6 @@
               ],
               [
                 {
-                  "field": "kind",
-                  "operator": "=",
-                  "value": "room"
-                }
-              ],
-              [
-                {
                   "field": "everyone",
                   "operator": "=",
                   "value": true
@@ -143,11 +136,12 @@
               "timezone": true,
               "readers": true,
               "editors": true,
-              "capacity": true,
-              "equipment": true,
-              "allow_conflicts": true,
-              "booking_window_days": true,
               "holiday_region": true,
+              "source_module": true,
+              "source_field": true,
+              "source_title": true,
+              "source_filters": true,
+              "source_yearly": true,
               "everyone": {
                 "read": true
               }
