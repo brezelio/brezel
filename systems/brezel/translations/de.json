@@ -145,10 +145,6 @@
         "timezone": "Zeitzone",
         "readers": "Lesen dürfen",
         "editors": "Bearbeiten dürfen",
-        "capacity": "Plätze",
-        "equipment": "Ausstattung",
-        "allow_conflicts": "Doppelbuchungen erlauben",
-        "booking_window_days": "Buchbar im Voraus (Tage)",
         "holiday_region": "Feiertage für (Region)",
         "everyone": "Für alle",
         "source_module": "Quelle: Modul",
@@ -161,8 +157,6 @@
         "kind": {
           "personal": "Persönlich",
           "team": "Team",
-          "room": "Raum",
-          "resource": "Ressource",
           "holidays": "Feiertage",
           "source": "Quelle"
         }
@@ -194,7 +188,6 @@
         "meeting_url": "Link zum Online-Meeting",
         "uid": "Termin-ID",
         "sequence": "Version",
-        "rooms": "Räume",
         "color": "Farbe",
         "reminders": "Erinnerungen",
         "reminder_minutes": "Minuten vorher"

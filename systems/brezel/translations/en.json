@@ -144,10 +144,6 @@
         "timezone": "Time zone",
         "readers": "May read",
         "editors": "May edit",
-        "capacity": "Seats",
-        "equipment": "Equipment",
-        "allow_conflicts": "Allow double bookings",
-        "booking_window_days": "Bookable ahead (days)",
         "holiday_region": "Holidays for (region)",
         "everyone": "For everyone",
         "source_module": "Source: module",
@@ -160,8 +156,6 @@
         "kind": {
           "personal": "Personal",
           "team": "Team",
-          "room": "Room",
-          "resource": "Resource",
           "holidays": "Public holidays",
           "source": "Source"
         }
@@ -193,7 +187,6 @@
         "meeting_url": "Online meeting link",
         "uid": "Event ID",
         "sequence": "Version",
-        "rooms": "Rooms",
         "color": "Colour",
         "reminders": "Reminders",
         "reminder_minutes": "Minutes before"
