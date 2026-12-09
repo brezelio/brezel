@@ -149,7 +149,11 @@
         "allow_conflicts": "Allow double bookings",
         "booking_window_days": "Bookable ahead (days)",
         "holiday_region": "Holidays for (region)",
-        "everyone": "For everyone"
+        "everyone": "For everyone",
+        "source_module": "Source: module",
+        "source_field": "Source: date field",
+        "source_title": "Source: title field",
+        "source_filters": "Source: filters"
       },
       "choice": {
         "kind": {
@@ -157,7 +161,8 @@
           "team": "Team",
           "room": "Room",
           "resource": "Resource",
-          "holidays": "Public holidays"
+          "holidays": "Public holidays",
+          "source": "Source"
         }
       }
     },

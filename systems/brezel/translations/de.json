@@ -150,7 +150,11 @@
         "allow_conflicts": "Doppelbuchungen erlauben",
         "booking_window_days": "Buchbar im Voraus (Tage)",
         "holiday_region": "Feiertage für (Region)",
-        "everyone": "Für alle"
+        "everyone": "Für alle",
+        "source_module": "Quelle: Modul",
+        "source_field": "Quelle: Datumsfeld",
+        "source_title": "Quelle: Titelfeld",
+        "source_filters": "Quelle: Filter"
       },
       "choice": {
         "kind": {
@@ -158,7 +162,8 @@
           "team": "Team",
           "room": "Raum",
           "resource": "Ressource",
-          "holidays": "Feiertage"
+          "holidays": "Feiertage",
+          "source": "Quelle"
         }
       }
     },
