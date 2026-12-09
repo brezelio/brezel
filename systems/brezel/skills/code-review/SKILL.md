@@ -79,9 +79,9 @@ Make every finding actionable: explain why it is a problem and show a concrete f
 
 ## Working With Brezel
 
-- **Requirements**: If the change belongs to a case or work item, read it and verify the change actually addresses the stated requirement and acceptance criteria.
+- **Requirements**: If the change belongs to a decision or todo, read it and verify the change actually addresses the stated requirement and acceptance criteria.
 - **Team standards**: Check agent memory and documents the user provides for coding standards or style guides, and apply them.
-- **Follow-ups**: Offer to record findings that are not fixed right away as work items on the related case. Ask before creating them.
+- **Follow-ups**: Offer to record findings that are not fixed right away as a todo (`create_todo`) on the related decision. Ask before creating them.
 - **CI and test results**: If the user can provide test output or a CI log, include it in the assessment.
 
 ## Tips

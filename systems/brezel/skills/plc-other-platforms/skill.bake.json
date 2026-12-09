@@ -1,0 +1,39 @@
+[
+  {
+    "resource_entity": "skill_plc_other_platforms",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "Weitere SPS-Plattformen (Beckhoff, CODESYS, ABB, Rockwell)",
+        "key": "plc-other-platforms",
+        "description": "Plattformwissen für Beckhoff TwinCAT 3, CODESYS V3.5, ABB Freelance, AC500 und 800xA sowie Rockwell Studio 5000 (L5X/L5K): Dateiformate, Dialektunterschiede zu IEC 61131-3 und typische Fallstricke. Liest auch binäre CODESYS-/Machine-Expert-.project-Dateien ohne IDE.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-other-platforms/SKILL.md')}",
+        "files": [
+          { "path": "references/abb.md", "content": "${file('skills/plc-other-platforms/references/abb.md')}" },
+          { "path": "references/beckhoff-twincat.md", "content": "${file('skills/plc-other-platforms/references/beckhoff-twincat.md')}" },
+          { "path": "references/codesys-project-files.md", "content": "${file('skills/plc-other-platforms/references/codesys-project-files.md')}" },
+          { "path": "references/codesys.md", "content": "${file('skills/plc-other-platforms/references/codesys.md')}" },
+          { "path": "references/rockwell-logix.md", "content": "${file('skills/plc-other-platforms/references/rockwell-logix.md')}" },
+          { "path": "assets/E_TemplateState.TcDUT", "content": "${file('skills/plc-other-platforms/assets/E_TemplateState.TcDUT')}" },
+          { "path": "assets/FB_Template.TcPOU", "content": "${file('skills/plc-other-platforms/assets/FB_Template.TcPOU')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/other-platforms",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Dateien bieten technische Hinweise zum Lesen, Prüfen und Bearbeiten von SPS-Projekten für Beckhoff, CODESYS, ABB und Rockwell. Auffällig sind keine Anweisungen zu schädlichem Verhalten; riskante Änderungen und Downloads werden ausdrücklich eingeschränkt.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:04+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:04+00:00"
+        }
+      }
+    }
+  }
+]

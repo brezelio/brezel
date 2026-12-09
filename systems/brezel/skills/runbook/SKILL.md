@@ -12,7 +12,7 @@ Create a step-by-step operational runbook for a recurring task or procedure.
 
 - The task or procedure from the user, existing instructions or files the user provides
 - Existing runbooks or procedure documents in the records of this Brezel system (find them with the entity tools) to update rather than create from scratch
-- Related cases and work items (past incidents, change requests) for troubleshooting entries
+- Related decisions and todos (past incidents, change requests) for troubleshooting entries
 - Ask the user for exact steps, access requirements and escalation contacts
 
 ## Output

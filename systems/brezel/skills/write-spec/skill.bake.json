@@ -18,7 +18,7 @@
         "active": true,
         "import_check": {
           "verdict": "ok",
-          "summary": "Die Skill erstellt strukturierte Produktspezifikationen aus Nutzerideen und kann dafür passende Brezel-Fälle, Arbeitsaufgaben, Datensätze und Dateien heranziehen. Auffällige riskante Anweisungen sind nicht enthalten; das Anlegen von Fällen oder Arbeitsaufgaben soll erst nach Zustimmung erfolgen.",
+          "summary": "Die Skill erstellt strukturierte Produktspezifikationen aus Nutzerideen und kann dafür passende Brezel-Entscheidungen, Aufgaben, Datensätze und Dateien heranziehen. Auffällige riskante Anweisungen sind nicht enthalten; das Anlegen von Aufgaben soll erst nach Zustimmung erfolgen.",
           "findings": [],
           "checked_at": "2026-11-25T14:32:25+00:00",
           "checked_by": "Kiwis & Brownies",

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Based on SmailG/plc-programming/skills/other-platforms/assets/E_TemplateState.TcDUT (commit 163dab0fddd3f970c388c666eccb2929883e4705), licensed under MIT. Copyright (c) 2026 SmailG. Modified by Kiwis & Brownies for Brezel, 2026-11: added this attribution note; content unchanged -->
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
+  <DUT Name="E_TemplateState" Id="{8b3c4d5e-6f70-4182-9c9d-1e2f3a4b5c6d}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_TemplateState :
+(
+    Idle     := 0,
+    Starting := 1,
+    Running  := 2,
+    Error    := 3
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

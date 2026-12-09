@@ -10,8 +10,11 @@
           "default": true
         },
         "cases",
+        "todos",
         "calendar",
         "signals",
+        "channels",
+        "playbook",
         "files",
         {
           "name": "team",

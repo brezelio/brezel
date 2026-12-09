@@ -1,0 +1,31 @@
+[
+  {
+    "resource_entity": "skill_plc_iec_61499",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "IEC 61499",
+        "key": "plc-iec-61499",
+        "description": "Entwurf, Erstellung und Prüfung ereignisgesteuerter, verteilter Funktionsbaustein-Anwendungen nach IEC 61499 (ECC, zusammengesetzte Bausteine, Adapter, Subapplikationen, Mapping) mit Eclipse 4diac/FORTE und EcoStruxure Automation Expert sowie Portierung von 61131-3-Logik.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-iec-61499/SKILL.md')}",
+        "files": [],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/iec-61499",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Datei beschreibt die Entwicklung und Prüfung von IEC-61499-Funktionsbausteinen und Anwendungen mit 4diac/FORTE. Es finden sich keine auffälligen Anweisungen zu Datenabfluss, Geheimnissen oder unautorisierten Aktionen.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:01+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:01+00:00"
+        }
+      }
+    }
+  }
+]

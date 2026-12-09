@@ -1,0 +1,33 @@
+[
+  {
+    "resource_entity": "skill_plc_debugging",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "SPS-Fehlersuche",
+        "key": "plc-debugging",
+        "description": "Strukturierte Fehlersuche an SPS-Programmen und Maschinen: Symptom eingrenzen, Belege sammeln (Online-Werte, Trace, Diagnosepuffer), mit bekannten Fehlerbildern abgleichen und eine minimale, sichere Korrektur vorschlagen. Für hängende Schrittketten, Timer, flackernde Ausgänge, falsche Analog- oder Modbus-Werte, Retain-Verlust und Zykluszeitfehler.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-debugging/SKILL.md')}",
+        "files": [
+          { "path": "references/failure-patterns.md", "content": "${file('skills/plc-debugging/references/failure-patterns.md')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/debug",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Anleitung unterstützt die systematische Fehlersuche an SPS-Programmen und betont Beobachtung, minimale Änderungen und ausdrückliche Freigabe vor Eingriffen. Nichts Auffälliges gefunden.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:30:46+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:30:46+00:00"
+        }
+      }
+    }
+  }
+]

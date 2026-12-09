@@ -1,0 +1,22 @@
+[
+    {
+        "resource_module": "playbook",
+        "depends_on": "resource_module.departments",
+        "resource": {
+            "identifier": "playbook",
+            "title": "title",
+            "icon": "mdi:book-open-page-variant-outline",
+            "options": {
+                "capabilities": [
+                    {
+                        "identifier": "Playbook",
+                        "options": {
+                            "unit_module": "departments"
+                        }
+                    }
+                ]
+            },
+            "fields": []
+        }
+    }
+]

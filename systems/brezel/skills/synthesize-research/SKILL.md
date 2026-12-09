@@ -80,7 +80,7 @@ Gaps in understanding, areas needing further investigation, suggested follow-up 
 After generating the synthesis:
 - Ask if any findings need more detail or different framing
 - Offer persona documents, opportunity maps, or a follow-up research plan
-- Offer to turn recommendations into cases or work items. Ask before creating them.
+- Offer to turn recommendations into todos. Ask before creating them.
 - Offer to store stable, confirmed insights (e.g. validated personas) in agent memory
 
 ## Methodology

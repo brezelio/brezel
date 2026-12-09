@@ -1,0 +1,69 @@
+{
+  "tabs": [
+    {
+      "identifier": "board",
+      "icon": "mdi:view-column-outline",
+      "rows": [
+        {
+          "cols": [
+            {
+              "span": 24,
+              "options": {
+                "transparent": true,
+                "borderless": true
+              },
+              "components": [
+                {
+                  "type": "widget",
+                  "options": {
+                    "widget": "todo_board",
+                    "dynamic_height": true,
+                    "module": "todos",
+                    "scope": "all",
+                    "compact": false,
+                    "columns": [
+                      "proposed",
+                      "open",
+                      "in_progress",
+                      "done"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "list",
+      "icon": "mdi:table",
+      "rows": [
+        {
+          "cols": [
+            {
+              "span": 24,
+              "components": [
+                {
+                  "type": "resource_table",
+                  "options": {
+                    "module": "todos",
+                    "columns": [
+                      "title",
+                      "status",
+                      "assignee",
+                      "priority",
+                      "due_at",
+                      "decision",
+                      "requested_by"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

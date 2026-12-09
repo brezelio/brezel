@@ -1,0 +1,38 @@
+[
+  {
+    "resource_entity": "profession_plc_programmer",
+    "depends_on": "resource_module.professions",
+    "policy": "detach",
+    "resource": {
+      "module": "professions",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "SPS-Programmierer/in",
+        "key": "plc-programmer",
+        "description": "Entwirft, schreibt, prüft und portiert Steuerungsprogramme für speicherprogrammierbare Steuerungen (Siemens, Schneider, CODESYS, TwinCAT u. a.) nach IEC 61131-3 und sucht Fehler in Anlagen.",
+        "skills": [
+          "${resource_entity.skill_plc_development}",
+          "${resource_entity.skill_plc_debugging}",
+          "${resource_entity.skill_plc_review}",
+          "${resource_entity.skill_plc_conversion}",
+          "${resource_entity.skill_plc_iec_61131_3}",
+          "${resource_entity.skill_plc_iec_61499}",
+          "${resource_entity.skill_plc_siemens}",
+          "${resource_entity.skill_plc_schneider}",
+          "${resource_entity.skill_plc_other_platforms}",
+          "${resource_entity.skill_plc_exchange_formats}",
+          "${resource_entity.skill_plc_packml_isa88_opcua}"
+        ],
+        "toolkits": [
+          "entities",
+          "files",
+          "web",
+          "shell",
+          "company_os_work"
+        ],
+        "execution_profile": "isolated",
+        "active": true
+      }
+    }
+  }
+]

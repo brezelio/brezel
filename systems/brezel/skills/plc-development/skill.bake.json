@@ -1,0 +1,35 @@
+[
+  {
+    "resource_entity": "skill_plc_development",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "SPS-Entwicklung",
+        "key": "plc-development",
+        "description": "Entwirft, schreibt und erweitert SPS-Programme – von Steuerungsbeschreibung und E/A-Liste über Architektur (ISA-88, Zustandsautomaten, Tasks) bis zu Code im Zieldialekt (IEC ST/KOP/FUP/AS, Siemens SCL, Schneider, CODESYS, TwinCAT, Logix), Selbstprüfung und Testplan. Auch zum Anlegen neuer POUs, DUTs und GVLs.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-development/SKILL.md')}",
+        "files": [
+          { "path": "references/code-patterns.md", "content": "${file('skills/plc-development/references/code-patterns.md')}" },
+          { "path": "references/design-method.md", "content": "${file('skills/plc-development/references/design-method.md')}" },
+          { "path": "references/review-checklist.md", "content": "${file('skills/plc-development/references/review-checklist.md')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/develop",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill beschreibt einen strukturierten Workflow zum Entwerfen, Ändern und Prüfen von SPS-Programmen. Auffällig sind Schutzvorgaben gegen ungeprüfte Live-Eingriffe und der Hinweis, sicherheitsrelevante Funktionen qualifiziert prüfen zu lassen.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:34:58+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:34:58+00:00"
+        }
+      }
+    }
+  }
+]

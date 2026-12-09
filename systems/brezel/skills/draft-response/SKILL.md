@@ -30,7 +30,7 @@ Gather relevant background from available sources:
 
 **Records in this Brezel system** (find them with the entity tools):
 - Account details, contract/plan level, contacts and key stakeholders
-- Previous correspondence, tickets, cases and work items on this topic — including commitments or timelines previously shared and the tone of the existing thread
+- Previous correspondence, tickets, decisions and todos on this topic — including commitments or timelines previously shared and the tone of the existing thread
 - Previous escalations or sensitive issues, SLA status
 
 **Agent memory and the company context Brezel provides:**
@@ -86,7 +86,7 @@ Before presenting the draft, verify:
 
 ### 5. Offer Iterations
 
-After presenting the draft, offer to: adjust the tone (more formal, more casual, more empathetic, more direct), add or remove points, make it shorter or longer, draft a version for a different stakeholder, draft the internal escalation note, or prepare a follow-up message for later if there is no response (optionally as a case or work item with a due date).
+After presenting the draft, offer to: adjust the tone (more formal, more casual, more empathetic, more direct), add or remove points, make it shorter or longer, draft a version for a different stakeholder, draft the internal escalation note, or prepare a follow-up message for later if there is no response (optionally as a todo with a due date).
 
 ---
 

@@ -1,0 +1,40 @@
+[
+  {
+    "resource_entity": "skill_plc_siemens",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "Siemens TIA Portal / S7",
+        "key": "plc-siemens",
+        "description": "Programmiert Siemens-SIMATIC-Steuerungen (S7-1200/1500, S7-300/400) mit TIA Portal V20/V21 und SIMATIC AX: Bausteinstruktur (OB/FB/FC/DB), SCL/KOP/FUP/AWL/GRAPH, externe SCL-Quellen, SimaticML- und SIMATIC-SD-Exporte, Kommunikation (PROFINET, S7, OPC UA, Modbus), Diagnose und Safety Integrated.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-siemens/SKILL.md')}",
+        "files": [
+          { "path": "references/communication.md", "content": "${file('skills/plc-siemens/references/communication.md')}" },
+          { "path": "references/diagnostics-safety-motion.md", "content": "${file('skills/plc-siemens/references/diagnostics-safety-motion.md')}" },
+          { "path": "references/platform-and-structure.md", "content": "${file('skills/plc-siemens/references/platform-and-structure.md')}" },
+          { "path": "references/scl-and-data-types.md", "content": "${file('skills/plc-siemens/references/scl-and-data-types.md')}" },
+          { "path": "references/simaticml-and-sources.md", "content": "${file('skills/plc-siemens/references/simaticml-and-sources.md')}" },
+          { "path": "references/style-guide.md", "content": "${file('skills/plc-siemens/references/style-guide.md')}" },
+          { "path": "assets/FB_Conveyor.scl", "content": "${file('skills/plc-siemens/assets/FB_Conveyor.scl')}" },
+          { "path": "assets/FC_LadDemo_V18.xml", "content": "${file('skills/plc-siemens/assets/FC_LadDemo_V18.xml')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/siemens",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Dateien erklären Siemens-TIA- und SIMATIC-PLC-Programmierung und enthalten Hinweise zu Kommunikation, Diagnose und Sicherheit. Die Hinweise der KI-Prüfung (etwa zum Agentengedächtnis oder zu sensiblen Fachdaten) hat Kiwis & Brownies geprüft; sie sind beabsichtigt.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:18+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:18+00:00"
+        }
+      }
+    }
+  }
+]

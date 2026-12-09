@@ -2,7 +2,7 @@
 name: kb-article
 description: Draft a knowledge base article from a resolved issue or common question, structured for search and self-service. Use when a ticket resolution is worth documenting, the same question keeps coming up, a workaround needs to be published, or a known issue should be communicated to customers.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/customer-support/skills/kb-article/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: replaced the slash command and support platform/knowledge base/project tracker connectors with Brezel records, cases and work items, added a note on personal data and German-language conventions. -->
+<!-- Based on anthropics/knowledge-work-plugins/customer-support/skills/kb-article/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: replaced the slash command and support platform/knowledge base/project tracker connectors with Brezel records, decisions and todos, added a note on personal data and German-language conventions. -->
 
 # Knowledge Base Article
 
@@ -26,7 +26,7 @@ If a ticket reference is provided, look up the full context in the records of th
 
 - **The ticket or case**: thread, resolution, and internal notes
 - **Existing knowledge base articles** (stored in the system or provided by the user): check if a similar article already exists (update vs. create new)
-- **Related cases and work items**: an existing bug report or feature request
+- **Related decisions and todos**: an existing bug report or feature request
 
 If the resolution is unclear or unverified, ask the user rather than documenting a guess.
 
@@ -70,7 +70,7 @@ The article is a draft for review; store or publish it only when the user asks.
 
 ### 4. Offer Next Steps
 
-After generating the article, offer to: check whether a similar article already exists, adjust the technical depth for a different audience, draft a companion article (e.g. a how-to to go with a troubleshooting guide), create an internal-only version with additional technical detail, or create a review reminder as a case or work item.
+After generating the article, offer to: check whether a similar article already exists, adjust the technical depth for a different audience, draft a companion article (e.g. a how-to to go with a troubleshooting guide), create an internal-only version with additional technical detail, or create a review reminder as a todo with a due date.
 
 ---
 

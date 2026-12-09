@@ -2,7 +2,7 @@
 name: ticket-triage
 description: Triage and prioritize a support ticket or customer issue - categorize it, assign a P1-P4 priority, decide which team should handle it, and check for duplicates or known issues before routing. Use when a new ticket or customer request comes in and needs to be assessed and routed.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/customer-support/skills/ticket-triage/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: replaced the slash command and support platform/knowledge base/project tracker connectors with Brezel records, cases and work items, removed skill-invocation hints, added a DSGVO note for personal data breaches. -->
+<!-- Based on anthropics/knowledge-work-plugins/customer-support/skills/ticket-triage/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: replaced the slash command and support platform/knowledge base/project tracker connectors with Brezel records, decisions and todos, removed skill-invocation hints, added a DSGVO note for personal data breaches. -->
 
 # Ticket Triage
 
@@ -36,9 +36,9 @@ If the company has its own categories, priorities or SLAs (check the company con
 
 Before routing, check available sources:
 
-- **Tickets, cases and work items** in this Brezel system (find them with the entity tools): similar open or recently resolved issues, open issues of the same customer
+- **Tickets, decisions and todos** in this Brezel system (find them with the entity tools): similar open or recently resolved issues, open issues of the same customer
 - **Knowledge base articles or documentation** stored in the system or provided by the user: known issues or existing documentation
-- **Bug reports and feature requests** tracked as cases and work items
+- **Bug reports and feature requests** tracked as decisions and todos
 
 Apply the duplicate detection process below.
 
@@ -82,7 +82,7 @@ Use the auto-response templates below as a starting point.]
 
 ### 6. Offer Next Steps
 
-After presenting the triage, offer to: draft a full response to the customer, search for more context, check whether this is a known bug, update the ticket record (category, priority, assignee) or create a case for follow-up, or package an escalation. Apply changes to records only when the user asks or the workflow you run in explicitly provides for it.
+After presenting the triage, offer to: draft a full response to the customer, search for more context, check whether this is a known bug, update the ticket record (category, priority, assignee) or create a todo for follow-up, or package an escalation. Apply changes to records only when the user asks or the workflow you run in explicitly provides for it.
 
 ---
 

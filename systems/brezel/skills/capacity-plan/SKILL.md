@@ -11,7 +11,7 @@ Analyze team capacity and plan resource allocation.
 ## What I Need
 
 - **Team size and roles**: Who is available?
-- **Current workload**: What are they working on? (Cases and work items, records in this Brezel system found with the entity tools, or a description or export the user provides)
+- **Current workload**: What are they working on? (Todos and decisions, records in this Brezel system found with the entity tools, or a description or export the user provides)
 - **Upcoming work**: What's coming next quarter?
 - **Constraints**: Budget, hiring timeline, skill requirements
 

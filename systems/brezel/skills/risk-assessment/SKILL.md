@@ -11,7 +11,7 @@ Systematically identify, assess, and plan mitigations for operational risks.
 ## Inputs
 
 - The project, vendor, process or decision to assess, from the user or from files the user provides
-- Relevant records in this Brezel system (find them with the entity tools) and open cases and work items
+- Relevant records in this Brezel system (find them with the entity tools) and open decisions and todos
 - Ask the user for context you cannot find
 
 ## Risk Assessment Matrix
@@ -44,4 +44,4 @@ For each risk, document:
 
 ## Output
 
-Produce a prioritized risk register with specific, actionable mitigations. Focus on risks that are controllable and material. Offer to turn mitigations into cases and work items with owners.
+Produce a prioritized risk register with specific, actionable mitigations. Focus on risks that are controllable and material. Offer to turn mitigations into todos with assignees.

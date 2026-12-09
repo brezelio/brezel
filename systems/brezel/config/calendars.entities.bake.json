@@ -13,5 +13,41 @@
         "everyone": true
       }
     }
+  },
+  {
+    "resource_entity": "calendar_my_todos",
+    "depends_on": "resource_module.calendars",
+    "policy": "detach",
+    "resource": {
+      "module": "calendars",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "Meine To-dos",
+        "kind": "source",
+        "color": "#e8590c",
+        "everyone": true,
+        "source_module": "todos",
+        "source_field": "due_at",
+        "source_title": "title",
+        "source_filters": [
+          [
+            {
+              "column": "assignee.id",
+              "operator": "=",
+              "recipe": "user().id"
+            },
+            {
+              "column": "status",
+              "operator": "IN",
+              "value": [
+                "open",
+                "in_progress",
+                "waiting"
+              ]
+            }
+          ]
+        ]
+      }
+    }
   }
 ]

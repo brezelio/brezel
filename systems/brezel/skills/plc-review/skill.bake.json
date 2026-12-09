@@ -1,0 +1,33 @@
+[
+  {
+    "resource_entity": "skill_plc_review",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "SPS-Code-Review",
+        "key": "plc-review",
+        "description": "Prüft SPS-Code und Exporte auf Zyklusfehler, Lücken in Schrittketten und Verriegelungen, numerische und Wiederanlauf-Risiken, Kommunikationsfehler sowie Verstöße gegen PLCopen- und Herstellerrichtlinien und liefert nach Schwere sortierte Befunde mit konkreter Korrektur.",
+        "category": "automation",
+        "instructions": "${file('skills/plc-review/SKILL.md')}",
+        "files": [
+          { "path": "references/review-checklist.md", "content": "${file('skills/plc-review/references/review-checklist.md')}" }
+        ],
+        "source": "https://github.com/SmailG/plc-programming/tree/163dab0fddd3f970c388c666eccb2929883e4705/skills/review",
+        "license": "MIT",
+        "active": true,
+        "import_check": {
+          "verdict": "ok",
+          "summary": "Die Skill-Datei beschreibt eine manuelle Prüfung von bereitgestelltem SPS-Code und untersagt Änderungen ohne Zustimmung. Es finden sich keine auffälligen Anweisungen zu Datenabfluss, Geheimnissen oder Umgehung von Freigaben.",
+          "findings": [],
+          "checked_at": "2026-11-25T14:31:10+00:00",
+          "checked_by": "Kiwis & Brownies",
+          "approved_by": "Kiwis & Brownies",
+          "approved_at": "2026-11-25T14:31:10+00:00"
+        }
+      }
+    }
+  }
+]

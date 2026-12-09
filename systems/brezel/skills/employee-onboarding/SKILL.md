@@ -82,7 +82,7 @@ Look these up in the records in this Brezel system first (find them with the ent
 
 - Pull new hire details, team structure and role information from the records in this Brezel system (find them with the entity tools).
 - Reuse existing onboarding checklists, policies or documentation from those records or from files the user provides, and customize them rather than starting from scratch.
-- Turn the pre-start and Week 1 checklist items into cases and work items when the user wants them tracked.
+- Turn the pre-start and Week 1 checklist items into todos (`create_todo`) when the user wants them tracked.
 - Remember durable facts (e.g. the company's standard onboarding steps) in agent memory.
 
 ## Local Framework

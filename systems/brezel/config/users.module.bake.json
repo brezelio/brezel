@@ -29,6 +29,9 @@
               "background_enabled": true,
               "skill_module": "skills"
             }
+          },
+          {
+            "identifier": "ChannelOwner"
           }
         ]
       },

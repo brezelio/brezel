@@ -14,6 +14,7 @@ are trademarks of their owners; their use here only identifies the source and im
 | https://github.com/anthropics/skills | Apache-2.0 | 2026 Anthropic, PBC | `LICENSES/Apache-2.0.txt` |
 | https://github.com/coreyhaines31/marketingskills | MIT | 2025 Corey Haines | `LICENSES/MIT-coreyhaines31-marketingskills.txt` |
 | https://github.com/phuryn/pm-skills | MIT | 2026 Pawel Huryn | `LICENSES/MIT-phuryn-pm-skills.txt` |
+| https://github.com/SmailG/plc-programming | MIT | 2026 SmailG | `LICENSES/MIT-smailg-plc-programming.txt` |
 
 ## Skills
 
@@ -65,3 +66,14 @@ are trademarks of their owners; their use here only identifies the source and im
 | `variance-analysis` | anthropics/knowledge-work-plugins | `finance/skills/variance-analysis` | `d900840716eb` | Apache-2.0 |
 | `vendor-review` | anthropics/knowledge-work-plugins | `operations/skills/vendor-review` | `d900840716eb` | Apache-2.0 |
 | `write-spec` | anthropics/knowledge-work-plugins | `product-management/skills/write-spec` | `d900840716eb` | Apache-2.0 |
+| `plc-conversion` | SmailG/plc-programming | `skills/convert` | `163dab0fddd3` | MIT |
+| `plc-debugging` | SmailG/plc-programming | `skills/debug` | `163dab0fddd3` | MIT |
+| `plc-development` | SmailG/plc-programming | `skills/develop` | `163dab0fddd3` | MIT |
+| `plc-exchange-formats` | SmailG/plc-programming | `skills/exchange-formats` | `163dab0fddd3` | MIT |
+| `plc-iec-61131-3` | SmailG/plc-programming | `skills/iec-61131-3` | `163dab0fddd3` | MIT |
+| `plc-iec-61499` | SmailG/plc-programming | `skills/iec-61499` | `163dab0fddd3` | MIT |
+| `plc-other-platforms` | SmailG/plc-programming | `skills/other-platforms` | `163dab0fddd3` | MIT |
+| `plc-packml-isa88-opcua` | SmailG/plc-programming | `skills/packml-isa88-opcua` | `163dab0fddd3` | MIT |
+| `plc-review` | SmailG/plc-programming | `skills/review` | `163dab0fddd3` | MIT |
+| `plc-schneider` | SmailG/plc-programming | `skills/schneider` | `163dab0fddd3` | MIT |
+| `plc-siemens` | SmailG/plc-programming | `skills/siemens` | `163dab0fddd3` | MIT |

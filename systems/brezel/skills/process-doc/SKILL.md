@@ -59,7 +59,7 @@ The user describes the process, provides existing documents as files, or just na
 
 ## Follow-up
 
-- Offer to create cases and work items for process improvement action items.
+- Offer to create todos for process improvement action items.
 - Remember durable facts about the process (owner, review cadence) in agent memory.
 
 ## Tips

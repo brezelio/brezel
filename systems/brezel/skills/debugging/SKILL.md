@@ -2,7 +2,7 @@
 name: debugging
 description: Run a structured debugging session — reproduce, isolate, diagnose and fix. Use when the user shares an error message or stack trace, says "this works in test but not in production" or "something broke after the update", or when behaviour diverges from what is expected and the cause is not obvious.
 ---
-<!-- Based on anthropics/knowledge-work-plugins/engineering/skills/debug/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash-command usage and connector placeholders, mapped monitoring/source control/tracker to user-provided logs, Brezel records, cases and work items. -->
+<!-- Based on anthropics/knowledge-work-plugins/engineering/skills/debug/SKILL.md (commit d900840716eb262e1feb17c6f4406c9ce0e06bcf), licensed under Apache-2.0. Copyright (c) Anthropic, PBC. Modified by Kiwis & Brownies for Brezel, 2026-11: removed slash-command usage and connector placeholders, mapped monitoring/source control/tracker to user-provided logs, Brezel records, decisions and todos. -->
 
 # Debugging
 
@@ -63,8 +63,8 @@ Ask the user for whatever is missing. Any of these help:
 ## Working With Brezel
 
 - **Evidence**: Inspect the affected records in this Brezel system with the entity tools (e.g. the record that failed, its recent changes) and any logs, exports or screenshots the user provides. If metrics or logs live in an external monitoring system, ask the user for an export covering the time of the issue.
-- **Known issues**: Search existing cases and work items for related bug reports before starting from scratch.
-- **Tracking the fix**: Once the root cause is clear, offer to create a work item for the fix (attached to the relevant case). Ask before creating it.
+- **Known issues**: Search existing decisions and todos for related bug reports before starting from scratch.
+- **Tracking the fix**: Once the root cause is clear, offer to create a todo for the fix (attached to the relevant decision). Ask before creating it.
 - **Recurring patterns**: If a cause turns out to be a durable fact about this environment (e.g. a known integration quirk), store it in agent memory.
 
 ## Tips

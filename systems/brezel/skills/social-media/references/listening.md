@@ -30,7 +30,7 @@ A repeatable loop the user (or you, on their behalf) can run regularly.
 3. **Score** — apply the [rubric](#scoring-rubric). Keep the top 10.
 4. **Draft** — for each, draft a comment matched to the post's tier.
 5. **Post** — the user reviews, edits and posts. Never post on the user's behalf without explicit approval.
-6. **Log** — track what was commented on and what got replies (for example as cases and work items or in agent memory). This is the engagement dataset.
+6. **Log** — track what was commented on and what got replies (for example as todos or in agent memory). This is the engagement dataset.
 
 Output format:
 

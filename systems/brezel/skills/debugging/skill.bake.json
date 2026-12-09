@@ -18,7 +18,7 @@
         "active": true,
         "import_check": {
           "verdict": "ok",
-          "summary": "Die Skill-Anleitung beschreibt ein strukturiertes Vorgehen zur Fehlerdiagnose und schlägt vor, vor dem Erstellen eines Work Items nachzufragen. Es fallen keine bedenklichen Anweisungen auf.",
+          "summary": "Die Skill-Anleitung beschreibt ein strukturiertes Vorgehen zur Fehlerdiagnose und schlägt vor, vor dem Erstellen einer Aufgabe nachzufragen. Es fallen keine bedenklichen Anweisungen auf.",
           "findings": [],
           "checked_at": "2026-11-25T14:29:57+00:00",
           "checked_by": "Kiwis & Brownies",

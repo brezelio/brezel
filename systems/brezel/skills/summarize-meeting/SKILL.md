@@ -71,7 +71,7 @@ Meeting summaries are how knowledge spreads and accountability stays clear. A we
    - What does each person need to do?
    - By when do they need to do it?
 
-7. **Follow Up**: Offer to create cases and work items for the action items and to save lasting decisions in agent memory. Do not do either without the user's confirmation.
+7. **Follow Up**: Offer to create todos for the action items and to save lasting decisions in agent memory. Do not do either without the user's confirmation.
 
 ## Notes
 

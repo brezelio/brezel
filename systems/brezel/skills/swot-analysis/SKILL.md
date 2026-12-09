@@ -20,7 +20,7 @@ Your task is to thoroughly evaluate the internal and external factors that will 
 
 Where to get them:
 - Use the company context Brezel provides (company profile / "Ihre Firma").
-- Look at the records in this Brezel system (find them with the entity tools): customers, orders, revenue, complaints, cases and work items.
+- Look at the records in this Brezel system (find them with the entity tools): customers, orders, revenue, complaints, decisions and todos.
 - Use web search / reading web pages for competitors, market trends and regulation.
 - Read files or attachments the user provides.
 - Ask the user for missing facts instead of guessing; mark any assumption as such.
@@ -125,4 +125,4 @@ What external factors could negatively impact us?
 - Update the SWOT quarterly or when market conditions change
 - Use SWOT to inform roadmap, partnerships and resource allocation
 - Opportunities and threats should consider both current and emerging dynamics
-- Offer to turn agreed recommendations into cases and work items
+- Offer to turn agreed recommendations into todos

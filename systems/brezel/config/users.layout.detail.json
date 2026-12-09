@@ -137,6 +137,18 @@
       ]
     },
     {
+      "identifier": "channels",
+      "icon": "mdi:forum-outline",
+      "options": {
+        "recipes": {
+          "hidden_from_frontend": "!id"
+        }
+      },
+      "rows": [
+        "${capabilityComposable('channels')}"
+      ]
+    },
+    {
       "identifier": "rights_and_tech",
       "icon": "mdi:shield-account-outline",
       "options": {

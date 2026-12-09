@@ -32,7 +32,7 @@ If the communication type doesn't match any existing guideline, ask for clarific
 
 Wherever the guideline files mention gathering context, use what is available in Brezel:
 - The records in this Brezel system (find them with the entity tools), for example orders, customers, projects, figures
-- Cases and work items (Brezel's task tracking) for what was done, what is planned and what is blocked
+- Decisions and todos (Brezel's task tracking) for what was done, what is planned and what is blocked
 - Agent memory for durable facts such as team names, recurring formats and preferences
 - Files or attachments the user provides (notes, announcements, meeting minutes)
 - Ask the user for anything that is missing; never invent figures, names or events

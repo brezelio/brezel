@@ -422,7 +422,7 @@ Visual or structured representation of how content interconnects.
 ## Working in Brezel
 
 - Write content in the language of the target market (usually German) and use the brand's form of address consistently.
-- Offer to turn the editorial calendar into cases and work items (one per piece, with owner and due date) and to store agreed pillars and the calendar split in agent memory.
+- Offer to turn the editorial calendar into todos (one per piece, with assignee and due date) and to store agreed pillars and the calendar split in agent memory.
 - Use the records in this Brezel system as research input (frequent customer questions, enquiries, complaints, successful projects for case studies). Ask before using customer names or details publicly — case studies need the customer's approval.
 
 ---
