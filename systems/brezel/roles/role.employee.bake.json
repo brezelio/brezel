@@ -152,6 +152,7 @@
               "source_field": true,
               "source_title": true,
               "source_filters": true,
+              "source_yearly": true,
               "everyone": {
                 "read": true
               }

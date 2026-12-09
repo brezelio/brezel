@@ -154,7 +154,8 @@
         "source_module": "Quelle: Modul",
         "source_field": "Quelle: Datumsfeld",
         "source_title": "Quelle: Titelfeld",
-        "source_filters": "Quelle: Filter"
+        "source_filters": "Quelle: Filter",
+        "source_yearly": "Quelle: jedes Jahr"
       },
       "choice": {
         "kind": {
