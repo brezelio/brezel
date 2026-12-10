@@ -7,7 +7,7 @@
   "prefer-stable": true,
   "license": "proprietary",
   "require": {
-    "brezel/api": "dev-4.0.0-feat-calendar.3",
+    "brezel/api": "dev-4.0.0-feat-ai.142",
     "nunomaduro/collision": "*",
     "spatie/laravel-ignition": "*"
   },
