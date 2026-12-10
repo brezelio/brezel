@@ -217,7 +217,7 @@
       "choice": {
         "kind": {
           "personal": "Personal",
-          "team": "Team",
+          "team": "Standard",
           "holidays": "Public holidays",
           "source": "Source"
         }
