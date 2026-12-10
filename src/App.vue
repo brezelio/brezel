@@ -51,8 +51,12 @@ export default {
 <style lang="scss">
 // Shared console login styling; system styles can still override the accent.
 :root {
+  --system-brand-background:
+    radial-gradient(circle at 85% 10%, rgba(239, 147, 0, 0.35), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(239, 6, 23, 0.35), transparent 50%),
+    linear-gradient(160deg, #6d0101 0%, #3f0001 100%);
   // The accent of the instances (runtime template); without it Ant's blue would show in menus and buttons.
-  --primary-color: rgb(236, 134, 33);
+  --primary-color: #C75D16;
 
   --bc-ink: #172b40;
   --bc-ink-2: #4a5f75;
@@ -84,6 +88,77 @@ export default {
 
 .main-logo {
   padding: 8px;
+}
+
+// Only the main navigation uses the login palette; the options drawer stays unchanged.
+:is(#app .ant-layout-sider-light, .mobileDrawer) {
+  --shell-ink: #fff;
+  --shell-ink-2: rgba(255, 255, 255, 0.85);
+  --shell-muted: rgba(255, 255, 255, 0.65);
+  --shell-line: rgba(255, 255, 255, 0.12);
+  --shell-accent: #ffd49a;
+  --shell-sider-background: var(--system-brand-background);
+  --menu-item-selected-background: rgba(255, 255, 255, 0.16);
+
+  color: #fff;
+
+  .main-logo {
+    margin-top: 24px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  }
+
+  .main-menu.ant-menu {
+    margin-top: 24px;
+
+    // Indent the whole row, including its hover and selection background.
+    .ant-menu-sub.ant-menu-inline {
+      box-sizing: border-box;
+      margin-inline-start: 28px;
+      width: calc(100% - 28px);
+
+      // Override Ant's inline depth padding; the row already supplies indentation.
+      .ant-menu-item,
+      .ant-menu-submenu-title {
+        padding-left: 12px !important;
+      }
+    }
+
+    .ant-menu-item a,
+    .ant-menu-submenu-arrow,
+    .ant-menu-item-group-title {
+      color: inherit;
+    }
+
+    .ant-menu-item:not(.ant-menu-item-selected):hover,
+    .ant-menu-submenu-title:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .ant-menu-item-selected {
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+
+      .anticon {
+        color: #ffd49a;
+      }
+    }
+
+    .ant-menu-item:focus-visible,
+    .ant-menu-submenu-title:focus-visible {
+      outline: 2px solid #ffd49a;
+      outline-offset: -2px;
+    }
+  }
+}
+
+.mobileDrawer .ant-drawer-close {
+  color: rgba(255, 255, 255, 0.85);
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 // The same backdrop as the console's login page.

@@ -39,10 +39,7 @@ defineOptions({ inheritAttrs: false })
   padding: clamp(32px, 6vw, 72px);
   overflow: hidden;
   color: #fff;
-  background:
-    radial-gradient(circle at 85% 10%, rgba(239, 147, 0, 0.35), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(239, 6, 23, 0.35), transparent 50%),
-    linear-gradient(160deg, #6d0101 0%, #3f0001 100%);
+  background: var(--system-brand-background);
 }
 
 .brand {
