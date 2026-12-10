@@ -274,11 +274,12 @@
               "readers": true,
               "editors": true,
               "holiday_region": true,
-              "source_module": true,
-              "source_field": true,
-              "source_title": true,
-              "source_filters": true,
-              "source_yearly": true,
+              "sources": true,
+              "sources_module": true,
+              "sources_field": true,
+              "sources_title": true,
+              "sources_filters": true,
+              "sources_yearly": true,
               "everyone": {
                 "read": true
               }

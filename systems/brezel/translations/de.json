@@ -208,11 +208,12 @@
         "editors": "Bearbeiten dürfen",
         "holiday_region": "Feiertage für (Region)",
         "everyone": "Für alle",
-        "source_module": "Quelle: Modul",
-        "source_field": "Quelle: Datumsfeld",
-        "source_title": "Quelle: Titelfeld",
-        "source_filters": "Quelle: Filter",
-        "source_yearly": "Quelle: jedes Jahr"
+        "sources": "Quellen",
+        "sources_module": "Quelle: Modul",
+        "sources_field": "Quelle: Datumsfeld",
+        "sources_title": "Quelle: Titelfeld",
+        "sources_filters": "Quelle: Filter",
+        "sources_yearly": "Quelle: jedes Jahr"
       },
       "choice": {
         "kind": {

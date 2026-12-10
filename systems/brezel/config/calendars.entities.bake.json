@@ -26,26 +26,30 @@
         "kind": "source",
         "color": "#e8590c",
         "everyone": true,
-        "source_module": "todos",
-        "source_field": "due_at",
-        "source_title": "title",
-        "source_filters": [
-          [
-            {
-              "column": "assignee.id",
-              "operator": "=",
-              "recipe": "user().id"
-            },
-            {
-              "column": "status",
-              "operator": "IN",
-              "value": [
-                "open",
-                "in_progress",
-                "waiting"
+        "sources": [
+          {
+            "sources_module": "todos",
+            "sources_field": "due_at",
+            "sources_title": "title",
+            "sources_filters": [
+              [
+                {
+                  "column": "assignee.id",
+                  "operator": "=",
+                  "recipe": "user().id"
+                },
+                {
+                  "column": "status",
+                  "operator": "IN",
+                  "value": [
+                    "open",
+                    "in_progress",
+                    "waiting"
+                  ]
+                }
               ]
-            }
-          ]
+            ]
+          }
         ]
       }
     }

@@ -207,11 +207,12 @@
         "editors": "May edit",
         "holiday_region": "Holidays for (region)",
         "everyone": "For everyone",
-        "source_module": "Source: module",
-        "source_field": "Source: date field",
-        "source_title": "Source: title field",
-        "source_filters": "Source: filters",
-        "source_yearly": "Source: every year"
+        "sources": "Sources",
+        "sources_module": "Source: module",
+        "sources_field": "Source: date field",
+        "sources_title": "Source: title field",
+        "sources_filters": "Source: filters",
+        "sources_yearly": "Source: every year"
       },
       "choice": {
         "kind": {
