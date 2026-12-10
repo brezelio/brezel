@@ -1,4 +1,13 @@
 {
+  "public": {
+    "system_auth": {
+      "login": {
+        "headline": "Willkommen zurück",
+        "text": "Ihr Arbeitsplatz und Ihre Gespräche warten auf Sie.",
+        "tagline": "KI für Ihre ganze Firma."
+      }
+    }
+  },
   "buttons": {},
   "notifications": {},
   "modules": {

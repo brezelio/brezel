@@ -1,4 +1,13 @@
 {
+  "public": {
+    "system_auth": {
+      "login": {
+        "headline": "Welcome back",
+        "text": "Your workplace and your conversations are waiting for you.",
+        "tagline": "AI for your whole company."
+      }
+    }
+  },
   "buttons": {},
   "notifications": {},
   "modules": {
