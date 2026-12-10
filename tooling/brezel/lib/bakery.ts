@@ -58,7 +58,14 @@ function getBakeryComposeArgs(args: string[]): string[] {
     composeArgs.push("-T")
   }
 
-  composeArgs.push("app", "php", "bakery", ...args)
+  composeArgs.push("app", "php")
+
+  // container/php.ini disables shell_exec, but PsySH needs it for terminal handling.
+  if (args[0] === "shell") {
+    composeArgs.push("-d", "disable_functions=system")
+  }
+
+  composeArgs.push("bakery", ...args)
 
   return composeArgs
 }
