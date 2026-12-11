@@ -52,9 +52,9 @@ export default {
 // Shared console login styling; system styles can still override the accent.
 :root {
   --system-brand-background:
-    radial-gradient(circle at 85% 10%, rgba(239, 147, 0, 0.35), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(239, 6, 23, 0.35), transparent 50%),
-    linear-gradient(160deg, #6d0101 0%, #3f0001 100%);
+    radial-gradient(circle at 15% 90%, #ef930059, transparent 45%),
+    radial-gradient(circle at 90% 10%, #ef061759, transparent 50%),
+    linear-gradient(340deg, #6d0101 0%, #3f0001 100%);
   // The accent of the instances (runtime template); without it Ant's blue would show in menus and buttons.
   --primary-color: #C75D16;
 
