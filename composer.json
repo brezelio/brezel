@@ -7,7 +7,7 @@
   "prefer-stable": true,
   "license": "proprietary",
   "require": {
-    "brezel/api": "dev-5.0.0-feat-ai.8",
+    "brezel/api": "dev-5.0.0-feat-ai.10",
     "nunomaduro/collision": "*",
     "spatie/laravel-ignition": "*"
   },
