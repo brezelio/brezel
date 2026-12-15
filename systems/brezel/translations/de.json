@@ -24,6 +24,7 @@
       "title": "Systemeinstellungen",
       "fields": {
         "title": "Titel",
+        "logo": "Logo",
         "language": "Sprache",
         "description": "Beschreibung",
         "mail_host": "Host",

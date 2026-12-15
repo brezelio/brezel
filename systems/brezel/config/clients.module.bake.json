@@ -19,6 +19,15 @@
           }
         },
         {
+          "identifier": "logo",
+          "type": "file",
+          "options": {
+            "references": "files",
+            "accept": "image/png,image/webp",
+            "size_limit": 2097152
+          }
+        },
+        {
           "identifier": "color",
           "type": "text"
         },

@@ -3,26 +3,29 @@
     <template #logo>
       <div>
         <img
-          src="/assets/logo.svg"
+          :src="logoUrl"
           class="main-logo"
           style="width: 100%; max-height: 100px"
           alt="Logo"
+          @error="useDefaultLogo"
         >
       </div>
     </template>
     <template #spinner>
       <img
-        src="/assets/logo.svg"
+        :src="logoUrl"
         alt="Loading..."
         class="logo-spinner"
+        @error="useDefaultLogo"
       >
     </template>
     <template #loginLogo>
       <img
         v-if="$route.name === 'reset' || $route.name === 'register'"
-        src="/assets/logo.svg"
-        :style="{ maxWidth: '100%', margin: '0 auto 26px auto', display: 'block' }"
+        :src="logoUrl"
+        :style="{ maxWidth: '100%', maxHeight: '100px', objectFit: 'contain', margin: '0 auto 26px auto', display: 'block' }"
         alt="logo"
+        @error="useDefaultLogo"
       >
       <span v-else />
     </template>
@@ -30,13 +33,13 @@
       v-if="$route.name !== 'register'"
       #loginAside
     >
-      <LoginAside />
+      <LoginAside :logo="customLogoUrl" />
     </template>
   </BrezelApp>
 </template>
 
 <script>
-import { App as BrezelApp } from '@kibro/brezel-spa'
+import { Api, App as BrezelApp } from '@kibro/brezel-spa'
 import LoginAside from './components/auth/LoginAside.vue'
 
 export default {
@@ -44,6 +47,46 @@ export default {
   components: {
     BrezelApp,
     LoginAside,
+  },
+  data() {
+    return {
+      customLogoUrl: null,
+      logoRequest: 0,
+    }
+  },
+  computed: {
+    logoUrl() {
+      return this.customLogoUrl || '/assets/logo.svg'
+    },
+  },
+  watch: {
+    '$store.state.currentSystem': {
+      immediate: true,
+      handler: 'loadLogo',
+    },
+    '$route.params.client': 'loadLogo',
+    '$route.fullPath'(path, previousPath) {
+      // Saving the system settings navigates back to its detail view.
+      if (path !== previousPath && this.$route.params.module_identifier === 'clients') this.loadLogo()
+    },
+  },
+  methods: {
+    async loadLogo() {
+      const request = ++this.logoRequest
+      this.customLogoUrl = null
+      try {
+        const info = await Api.fetchPublicClientInfo(this.$route.params.client || undefined)
+        if (request === this.logoRequest && info.status === 200) {
+          this.customLogoUrl = info.logo ? `${info.logo}${info.logo.includes('?') ? '&' : '?'}v=${Date.now()}` : null
+        }
+      } catch {
+        // Branding must not prevent the application from starting.
+      }
+    },
+    useDefaultLogo(event) {
+      const image = event.target
+      if (image.getAttribute('src') !== '/assets/logo.svg') image.src = '/assets/logo.svg'
+    },
   },
 }
 </script>
@@ -86,7 +129,14 @@ export default {
   --bc-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
+.logo-spinner {
+  max-width: 240px;
+  max-height: 160px;
+  object-fit: contain;
+}
+
 .main-logo {
+  object-fit: contain;
   padding: 8px;
 }
 

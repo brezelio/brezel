@@ -24,6 +24,7 @@
       "title": "System settings",
       "fields": {
         "title": "Title",
+        "logo": "Logo",
         "language": "Language",
         "description": "Description",
         "mail_host": "Host",

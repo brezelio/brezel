@@ -5,11 +5,26 @@
 import BrezelBrand from './BrezelBrand.vue'
 
 defineOptions({ inheritAttrs: false })
+
+defineProps<{ logo?: string | null }>()
+
+function useDefaultLogo(event: Event) {
+  const image = event.target as HTMLImageElement
+  if (image.getAttribute('src') !== '/assets/logo.svg') image.src = '/assets/logo.svg'
+}
 </script>
 
 <template>
   <div class="system-login-aside">
+    <img
+      v-if="logo"
+      :src="logo"
+      class="brand client-logo"
+      alt="Logo"
+      @error="useDefaultLogo"
+    >
     <BrezelBrand
+      v-else
       :size="52"
       class="brand"
     />
@@ -44,6 +59,12 @@ defineOptions({ inheritAttrs: false })
 
 .brand {
   align-self: flex-start;
+}
+
+.client-logo {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
 }
 
 .brand :deep(.icon) {
