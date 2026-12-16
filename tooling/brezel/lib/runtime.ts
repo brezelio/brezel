@@ -1,3 +1,4 @@
+import { ensureLocalBaoToken } from "./env"
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { getProjectDir } from "./exec"
@@ -25,6 +26,7 @@ const preferredPorts: Record<RuntimeService, number> = {
 const fallbackPortStart = 2140
 
 export async function ensureRuntimeState(system: string): Promise<RuntimeState> {
+  ensureLocalBaoToken()
   const existing = readRuntimeState()
   if (existing && existing.system === system && await runtimePortsAvailable(existing.ports)) {
     writeRuntimeState(existing)

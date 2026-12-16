@@ -81,6 +81,17 @@ http://<system-identifier>.localhost:<dynamic-port>
 
 `brezel serve` prints the exact runtime URL it selected. Brezel prefers the familiar `2040`/`2041`/`2043` range when available and falls back to other free local ports when needed.
 
+## Local secret manager
+
+`brezel serve` starts OpenBao on the internal Compose network. Setup generates a random
+`BREZEL_LOCAL_BAO_TOKEN` in the ignored project `.env`. App, workers and scheduler use it for the
+`brezel-secrets` KV v2 and `brezel-totp` mounts. `brezel logs openbao` shows startup and health issues.
+Dynamic secret engines are disabled by default. Existing `OPENBAO_*` settings override local defaults.
+
+The `openbao_data` volume survives `serve` restarts. `brezel teardown` removes it with the other local data.
+For unattended **local development only**, initialization and unseal material live on that same volume.
+Use test credentials. CI channel tests use an in-memory `SecretBackend` and fake Microsoft HTTP responses.
+
 ## Default Local Users
 
 This skeleton creates two users for local development:

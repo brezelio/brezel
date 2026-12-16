@@ -5,9 +5,9 @@ import { getProjectDir, runProjectCommandInteractive } from "../lib/exec"
 import { askChoice } from "../lib/questions"
 import { assertInteractiveTerminal } from "../lib/validation"
 
-type LogTarget = "all" | "app" | "bootstrap" | "file" | "scheduler" | "vite" | "workers"
+type LogTarget = "all" | "app" | "bootstrap" | "file" | "openbao" | "scheduler" | "vite" | "workers"
 
-const validTargets: LogTarget[] = ["all", "app", "bootstrap", "file", "scheduler", "vite", "workers"]
+const validTargets: LogTarget[] = ["all", "app", "bootstrap", "file", "openbao", "scheduler", "vite", "workers"]
 
 export async function runLogsCommand(args: string[]): Promise<number> {
   const [target, ...rest] = args
@@ -23,7 +23,7 @@ export async function runLogsCommand(args: string[]): Promise<number> {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)
         return 1
       }
-      return await runComposeCommandInteractive(["logs", "-f", "app", "vite", "workers", "scheduler", "deps", "node_deps", "mariadb"])
+      return await runComposeCommandInteractive(["logs", "-f", "app", "vite", "workers", "scheduler", "deps", "node_deps", "mariadb", "openbao"])
     case "app":
       if (rest.length > 0) {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)
@@ -38,12 +38,13 @@ export async function runLogsCommand(args: string[]): Promise<number> {
       return await runComposeCommandInteractive(["logs", "-f", "deps", "node_deps"])
     case "file":
       return await runFileLogsCommand(rest)
+    case "openbao":
     case "scheduler":
       if (rest.length > 0) {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)
         return 1
       }
-      return await runComposeCommandInteractive(["logs", "-f", "scheduler"])
+      return await runComposeCommandInteractive(["logs", "-f", target])
     case "vite":
       if (rest.length > 0) {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)
