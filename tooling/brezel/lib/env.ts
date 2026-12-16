@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto"
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { getProjectDir } from "./exec"
@@ -108,4 +109,11 @@ function normalizeEnvValue(value: string): string {
   }
 
   return value
+}
+
+export function ensureLocalBaoToken(): void {
+  const path = ensureProjectEnvFile()
+  if (!readEnvValue(path, "BREZEL_LOCAL_BAO_TOKEN")) {
+    writeEnvValue(path, "BREZEL_LOCAL_BAO_TOKEN", randomBytes(32).toString("hex"))
+  }
 }

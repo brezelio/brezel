@@ -1,3 +1,4 @@
+import { ensureLocalBaoToken } from "./env"
 import { runComposeCommand, runComposeCommandCaptured, runComposeCommandStreamingCaptured } from "./compose"
 import type { CapturedCommandResult, StreamingCaptureOptions } from "./exec"
 
@@ -18,6 +19,7 @@ export function ensureAppRunning(): number {
     return 0
   }
 
+  ensureLocalBaoToken()
   console.log("Starting database and app container...")
   const exitCode = runComposeCommand(["up", "-d", "--wait", "mariadb", "app"])
   appEnsured = exitCode === 0

@@ -6,6 +6,10 @@ x-brezel-php-service: &brezel-php-service
   env_file:
     - .env
   environment:
+    OPENBAO_ADDR: ${OPENBAO_ADDR:-http://openbao:8200}
+    OPENBAO_AUTH_DRIVER: ${OPENBAO_AUTH_DRIVER:-token}
+    OPENBAO_TOKEN: ${OPENBAO_TOKEN:-${BREZEL_LOCAL_BAO_TOKEN:-}}
+    OPENBAO_DYNAMIC_SECRETS: ${OPENBAO_DYNAMIC_SECRETS:-false}
     APP_ENV: ${APP_ENV:-local}
     APP_DEBUG: ${APP_DEBUG:-true}
     APP_URL: ${APP_URL:-http://localhost:2041}
@@ -130,10 +134,29 @@ services:
       - brezel_node_modules:/var/www/brezel/node_modules
     restart: "no"
 
+  openbao:
+    image: quay.io/openbao/openbao:2.4.4
+    user: openbao
+    entrypoint: ["sh", "/local/start.sh"]
+    environment:
+      BAO_ADDR: http://127.0.0.1:8200
+      BREZEL_LOCAL_BAO_TOKEN: ${BREZEL_LOCAL_BAO_TOKEN:-}
+    volumes:
+      - openbao_data:/openbao/file
+      - ./container/openbao:/local:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready && bao status >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
   app:
     <<: *brezel-php-service
     command: frankenphp run --config /etc/frankenphp/Caddyfile
     depends_on:
+      openbao:
+        condition: service_healthy
       deps:
         condition: service_completed_successfully
       mariadb:
@@ -163,6 +186,8 @@ services:
     healthcheck:
       disable: true
     depends_on:
+      openbao:
+        condition: service_healthy
       deps:
         condition: service_completed_successfully
       mariadb:
@@ -176,6 +201,8 @@ services:
     healthcheck:
       disable: true
     depends_on:
+      openbao:
+        condition: service_healthy
       deps:
         condition: service_completed_successfully
       mariadb:
@@ -257,3 +284,4 @@ volumes:
   caddy_config:
   caddy_data:
   mariadb_data:
+  openbao_data:
