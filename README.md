@@ -92,6 +92,61 @@ The `openbao_data` volume survives `serve` restarts. `brezel teardown` removes i
 For unattended **local development only**, initialization and unseal material live on that same volume.
 Use test credentials. CI channel tests use an in-memory `SecretBackend` and fake Microsoft HTTP responses.
 
+## Microsoft mail channels
+
+For delegated sign-in, register a public client in Microsoft Entra once, enable **Allow public client flows**,
+and grant the delegated permissions below. To support Outlook.com and work accounts, select accounts in
+any organizational directory and personal Microsoft accounts. The tenant defaults to `common`. For a
+single-tenant app, also set `MICROSOFT_TENANT_ID` to the directory ID. Set the public client ID in
+`systems/brezel/.env`, then run `bin/brezel apply`:
+
+```dotenv
+MICROSOFT_CLIENT_ID=<application ID>
+```
+
+Open an email channel, choose **Connect with Microsoft**, enter the primary mailbox address and select Graph
+or Exchange. Follow the device sign-in link and enter the code. Without a configured default, enter the public
+client ID and tenant in the dialog. Tenant policies may require admin consent or block device authorization.
+
+For **application access**, select the client-secret option in the dialog and enter the directory ID, application
+ID and secret **value**. Grant application permissions with admin consent and scope access to the intended mailboxes.
+The channel points to a Microsoft mailbox entry in the secret manager. Rotate the client secret there.
+
+| Transport | Delegated permissions | Application permissions |
+| --- | --- | --- |
+| Microsoft Graph | `offline_access`, `User.Read`, `Mail.Read`, `Mail.Send` | `Mail.Read`, `Mail.Send` |
+| Exchange Online | `offline_access`, `IMAP.AccessAsUser.All`, `SMTP.Send` | `IMAP.AccessAsApp`, `SMTP.SendAsApp` |
+
+Graph uses HTTPS, reads Inbox and Sent Items by default and accepts Graph folder IDs or well-known names.
+Delegated Graph uses the signed-in user's own mailbox. App-only Graph uses the mailbox UPN.
+Exchange needs IMAP and authenticated SMTP enabled. App-only Exchange additionally requires
+[Exchange service principal registration and mailbox grants](https://learn.microsoft.com/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth).
+
+Save the channel after the connection check. Verify delivery by sending a message to a test recipient and
+replying to it. The Graph connection check only verifies inbox access.
+
+## OAuth 2.0
+
+For API integrations create an **OAuth 2.0** vault entry. Choose Microsoft or custom, HTTP API,
+the exact destination hostname (without scheme or path), client ID and scopes. For custom providers supply a
+public HTTPS token URL and, for browser login, the authorization URL. Save, reopen and connect to authorize
+with PKCE and offline access, or supply an existing refresh token. Without a refresh token the broker uses
+client credentials with form-body authentication where supported. Use **Check token** to verify token retrieval.
+Custom XOAUTH2 mailboxes use IMAP over TLS on 993 and SMTP with STARTTLS on 587.
+
+### Workflow options
+
+- `action/mail`: set `channel` to a channel identifier (literal or recipe) instead of `mailer_data`. The
+  channel supplies the sender and transport. Only channels with sending enabled and `automatic` policy work.
+  The workflow's responsible user needs access to both channel and credential. A failure goes to `mailFailed`;
+  omitting the channel preserves client and custom mailer delivery.
+- `api/imap/*`: use `channel` for a receiving channel, or `oauth_secret` for a named IMAP OAuth mailbox.
+  Do not combine with manual connection settings. Graph is not an IMAP transport.
+- `api/http`: `oauth_secret` names a dedicated HTTP OAuth entry. The broker supplies the Bearer token only
+  for the configured HTTPS host on port 443, including on redirects. No token recipe or workflow variable is needed.
+
+Save or publish these workflows as a person with access. Workflow test outboxes do not fetch credentials.
+
 ## Default Local Users
 
 This skeleton creates two users for local development:

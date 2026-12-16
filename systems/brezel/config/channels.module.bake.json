@@ -11,6 +11,8 @@
                     {
                         "identifier": "CommunicationChannels",
                         "options": {
+                            "microsoft_client_id": "${env('MICROSOFT_CLIENT_ID', '')}",
+                            "microsoft_tenant_id": "${env('MICROSOFT_TENANT_ID', 'common')}",
                             "owner_modules": {
                                 "user": "users",
                                 "department": "departments"
