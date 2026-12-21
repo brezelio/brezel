@@ -11,6 +11,13 @@
   "buttons": {},
   "notifications": {},
   "modules": {
+    "views": {
+      "title": "Ansichten",
+      "fields": {
+        "name": "Name",
+        "code": "Code"
+      }
+    },
     "organization_assignments": {
       "title": "Organisation"
     },

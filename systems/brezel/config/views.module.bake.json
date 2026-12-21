@@ -1,0 +1,33 @@
+[
+  {
+    "resource_module": "views",
+    "resource": {
+      "identifier": "views",
+      "title": "name",
+      "type": "views",
+      "icon": "mdi:code-tags",
+      "layouts": {
+        "detail": "config/views.layout.detail"
+      },
+      "fields": [
+        {
+          "identifier": "name",
+          "type": "text",
+          "options": {
+            "autofocus": true,
+            "rules": "required"
+          }
+        },
+        {
+          "identifier": "code",
+          "type": "code",
+          "options": {
+            "rules": "required",
+            "show_in_resource_table": false,
+            "show_in_export": false
+          }
+        }
+      ]
+    }
+  }
+]
