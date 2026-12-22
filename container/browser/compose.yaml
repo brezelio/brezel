@@ -1,5 +1,6 @@
 x-local-browser: &browser-env
   AGENT_BROWSER_ENABLED: 'true'
+  AGENT_BROWSER_NATIVE: 'true'
   AGENT_SANDBOX_SHELL_ENABLED: 'false'
   AGENT_SANDBOX_URL: http://browser-api:8080
   AGENT_SANDBOX_TOKEN: ${LOCAL_BROWSER_TOKEN:?}
@@ -46,25 +47,48 @@ services:
       BROWSERD_SOCKET: /workspace/socket/browserd.sock
     volumes:
       - browser_socket:/workspace/socket
+      - browser_profiles:/profiles
     healthcheck:
       test: ['CMD', 'brezel-browserd', 'ping']
       interval: 10s
       start_interval: 1s
       start_period: 15s
     restart: unless-stopped
+  browser-test:
+    image: python:3.13-slim-bookworm
+    user: '1000:1000'
+    read_only: true
+    command: ['python', '-m', 'http.server', '8765', '-d', '/test']
+    networks: [browser_egress]
+    volumes:
+      - ./container/browser/fixture.html:/test/index.html:ro
+    restart: unless-stopped
   browser-api:
-    image: brezel-local-browser
+    image: brezel-local-browser-api
+    build: ./container/browser
+    stop_grace_period: 90s
+    tmpfs:
+      - /tmp:uid=1000,size=1100m
     user: '1000:1000'
     read_only: true
     command: ['python', '-B', '/local/api.py']
     depends_on:
       browser:
         condition: service_healthy
+      seaweedfs:
+        condition: service_started
     environment:
       TOKEN: ${LOCAL_BROWSER_TOKEN:?}
+      AWS_ACCESS_KEY_ID: brezel-local
+      AWS_SECRET_ACCESS_KEY: ${LOCAL_S3_SECRET:?}
+      PROFILE_KEY: ${LOCAL_PROFILE_KEY:?}
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_BUCKET: brezel-local
       BROWSERD_SOCKET: /socket/browserd.sock
     volumes:
       - browser_socket:/socket:ro
+      - browser_profiles:/profiles
+      - ../operator/sandbox/browser/browserd/brezel_browserd:/opt/browserd/brezel_browserd:ro
       - ./container/browser:/local:ro
     restart: unless-stopped
 
@@ -72,6 +96,11 @@ networks:
   browser_egress:
 volumes:
   local_s3:
+  browser_profiles:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: uid=1000,gid=1000,mode=0700,size=1g
   browser_socket:
     driver_opts:
       type: tmpfs

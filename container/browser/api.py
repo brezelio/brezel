@@ -4,10 +4,13 @@ import json
 import os
 import re
 import secrets
+import signal
 import time
+import logging
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from brezel_browserd import protocol
+from profiles import Profile, clean
 
 ROOT = '/v1/sandboxes'
 IDLE = 15 * 60
@@ -29,11 +32,63 @@ class Server(HTTPServer):
     path = None
     touched = 0
 
-    def release(self):
+    profile = None
+    saving = False
+    stopping = False
+
+    def close_browser(self):
         if not command({'command': 'close'}).get('ok'):
+            return False
+        if self.profile:
+            self.saving = True
+            try:
+                self.profile.save()
+                clean()
+            except Exception as exc:
+                logging.error('Profile save failed: %s', type(exc).__name__)
+                self.touched = time.monotonic() - IDLE + 10
+                return False
+            self.profile = None
+            self.saving = False
+        return True
+
+    def release(self):
+        if not self.close_browser():
             return False
         self.key = self.path = None
         return True
+
+    def dispatch(self, data):
+        if data.get('command') == 'close':
+            if not self.close_browser():
+                return protocol.error('save_failed', 'Could not save browser profile')
+            return {'ok': True, 'result': {'closed': True}}
+        if self.saving:
+            return protocol.error('save_failed', 'Waiting to save browser profile')
+        if data.get('command') != 'start':
+            return command(data)
+        args = data.get('args', {})
+        identifier = args.pop('native_profile', None)
+        args.pop('native', None)
+        if self.profile:
+            return protocol.error('busy', 'Close the previous browser first')
+        if identifier is None:
+            return command(data)
+        if not isinstance(identifier, str) or not re.fullmatch('[a-f0-9]{64}', identifier):
+            return protocol.error('invalid', 'Invalid profile')
+        try:
+            profile = Profile(identifier)
+            profile.restore(required=args.pop('require_archive', False))
+        except Exception as exc:
+            logging.error('Profile restore failed: %s', type(exc).__name__)
+            return protocol.error('restore_failed', 'Could not restore browser profile')
+        args['native'] = True
+        response = command(data)
+        if response.get('ok') and response['result'].get('native'):
+            self.profile = profile
+        else:
+            command({'command': 'close'})
+        return response
 
     def service_actions(self):
         if self.key and time.monotonic() - self.touched >= IDLE:
@@ -83,8 +138,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, {'id': server.path.split('/')[-1]})
         if not server.path or self.path != server.path + '/browser':
             return self.reply(404, {'error': 'Browser gone'})
-        response = command(data)
-        if data.get('command') not in ('frame', 'ping'):
+        response = server.dispatch(data)
+        if not server.saving and data.get('command') not in ('frame', 'ping'):
             server.touched = time.monotonic()
         if response.get('ok'):
             return self.reply(200, response['result'])
@@ -95,4 +150,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    Server(('0.0.0.0', 8080), Handler).serve_forever()
+    with Server(('0.0.0.0', 8080), Handler) as server:
+        signal.signal(signal.SIGTERM, lambda *_: setattr(server, 'stopping', True))
+        server.timeout = 0.5
+        while not server.stopping:
+            server.handle_request()
+            server.service_actions()
+        if server.key and not server.release():
+            raise SystemExit('Could not persist browser before shutdown')

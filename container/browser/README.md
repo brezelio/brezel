@@ -4,8 +4,8 @@ Voraussetzungen: `../operator/sandbox/browser` neben dem Brezel-Checkout und ein
 
 ```sh
 mkdir -p .brezel-state
-node -e 'const key = () => require("crypto").randomBytes(32).toString("hex"); require("fs").writeFileSync(".brezel-state/browser.env", `LOCAL_BROWSER_TOKEN=${key()}\nLOCAL_S3_SECRET=${key()}\n`, {mode: 0o600, flag: "wx"})'
-bin/compose build browser
+node -e 'const key = () => require("crypto").randomBytes(32).toString("hex"); require("fs").writeFileSync(".brezel-state/browser.env", `LOCAL_BROWSER_TOKEN=${key()}\nLOCAL_S3_SECRET=${key()}\nLOCAL_PROFILE_KEY=${key()}\n`, {mode: 0o600, flag: "wx"})'
+bin/compose build browser browser-api
 bin/brezel serve
 ```
 
@@ -13,6 +13,21 @@ Die lokal ignorierte `browser.env` aktiviert die Compose-Erweiterung. Zum Abscha
 
 Der Adapter stellt einen Browserplatz bereit. Nach 15 Minuten ohne Aktionen wird der Browser geschlossen. Livebilder und Ping verlängern die Frist nicht. Die API kann bei der nächsten Bildanforderung eine neue Sitzung starten. Shell-Ausführung bleibt lokal. Der Browser hat ein eigenes Docker-Netz mit Internetzugriff; lokale Netze sind nicht wie in der Cloud durch Egress-Regeln geschützt. Nur mit Testkonten verwenden.
 
-SeaweedFS stellt `http://seaweedfs:8333` mit Bucket `brezel-local` intern bereit. Die Erweiterung überschreibt die S3-Konfiguration von App, Workern und Scheduler. Wie in der Cloud verwenden Standard- und Systemdatenträger S3 unter `tenancy/tenants/<system-uuid>`. Vor dem ersten Wechsel vorhandene Systemdateien in diesen Prefix kopieren und verifizieren. Browserprofile nutzen bis zur Umstellung der API weiter den bisherigen Playwright-Export. Die lokale Erweiterung allein stellt keine Benutzertrennung für gespeicherte Profile her.
+SeaweedFS stellt `http://seaweedfs:8333` mit Bucket `brezel-local` intern bereit. Die Erweiterung überschreibt die S3-Konfiguration von App, Workern und Scheduler. Wie in der Cloud verwenden Standard- und Systemdatenträger S3 unter `tenancy/tenants/<system-uuid>`. Vor dem ersten Wechsel vorhandene Systemdateien in diesen Prefix kopieren und verifizieren.
+
+## Native Profile im lokalen Testbetrieb
+
+`AGENT_BROWSER_NATIVE=true` aktiviert im direkten Chat ein Profil pro System, Agent und Benutzer. Alte benannte Profile bleiben unberührt. Für jeden Lauf wird ein eigener Browser geöffnet und beim Laufende geschlossen. Während einer Übernahme bleibt er aktiv. Zeitpläne und Delegation erhalten vorerst keinen Zugriff auf persönliche Profile. `_brezel` bleibt flüchtig.
+
+Der Adapter archiviert maximal 512 MiB Profildaten und lädt das mit AES-GCM verschlüsselte Archiv in einem PUT nach `browser-profiles/`. Nur ein Browserplatz und ein Adapter pro Stack sind zulässig. Die lokale Datei `.brezel-state/browser.env` enthält den Schlüssel `LOCAL_PROFILE_KEY` (32 zufällige Bytes in Hex). Bei bestehenden Installationen den Schlüssel einmal ergänzen und dauerhaft aufbewahren. Änderungen am Schlüssel machen gespeicherte Profile unlesbar. Bei einem harten Abbruch können Änderungen seit dem letzten erfolgreichen Schließen verloren gehen.
 
 Adaptertest: `bin/compose exec -T browser-api python -B /local/test_api.py`.
+
+## Testablauf im Agentenchat
+
+1. `http://browser-test:8765/` über `browser_open` öffnen, „Testanmeldung“ anklicken und den Status prüfen. Den Lauf abschließen lassen.
+2. Optional bei inaktivem Browser `bin/compose up -d --force-recreate --no-deps browser browser-api` ausführen.
+3. In einem neuen Chat mit demselben Agenten dieselbe URL öffnen. Erwartet: „Angemeldet“. Die Testseite prüft Cookie, localStorage und IndexedDB gemeinsam. Ein anderer Benutzer sieht beim ersten Aufruf „Abgemeldet“.
+4. Auf „Abmelden“ klicken. Im nächsten Lauf muss „Abgemeldet“ erhalten bleiben.
+
+Die Testseite ist nur im Docker-Netz des Browsers erreichbar und verwendet keine echten Zugangsdaten.

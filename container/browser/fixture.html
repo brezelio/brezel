@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Profiltest</title>
+<h1>Profiltest</h1>
+<p id="status">Prüfung läuft</p>
+<button onclick="change(true)">Testanmeldung</button>
+<button onclick="change(false)">Abmelden</button>
+<script>
+  const request = indexedDB.open('browser-test', 1)
+  request.onupgradeneeded = () => request.result.createObjectStore('session')
+  request.onsuccess = show
+  function show() {
+    const read = request.result.transaction('session').objectStore('session').get('login')
+    read.onsuccess = () => {
+      const flags = [document.cookie.includes('login=yes'), localStorage.login === 'yes', read.result === 'yes']
+      document.querySelector('#status').textContent = flags.every(Boolean) ? 'Angemeldet' : flags.some(Boolean) ? 'Unvollständig' : 'Abgemeldet'
+    }
+  }
+  function change(login) {
+    const tx = request.result.transaction('session', 'readwrite')
+    const store = tx.objectStore('session')
+    if (login) {
+      document.cookie = 'login=yes; Max-Age=86400; Path=/'
+      localStorage.login = 'yes'
+      store.put('yes', 'login')
+    } else {
+      document.cookie = 'login=; Max-Age=0; Path=/'
+      localStorage.removeItem('login')
+      store.delete('login')
+    }
+    tx.oncomplete = show
+  }
+</script>

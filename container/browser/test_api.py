@@ -3,12 +3,25 @@ import os
 import threading
 import unittest
 from http.client import HTTPConnection
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import api
 
 
 class BrowserTest(unittest.TestCase):
+    @patch('api.clean')
+    @patch('api.command', return_value={'ok': True, 'result': {}})
+    def test_failed_save_blocks_commands_until_retry(self, command, clean):
+        with api.Server(('127.0.0.1', 0), api.Handler) as server:
+            profile = server.profile = Mock()
+            profile.save.side_effect = [OSError(), None]
+            self.assertFalse(server.release())
+            clean.assert_not_called()
+            self.assertEqual(server.dispatch({'command': 'start'})['code'], 'save_failed')
+            self.assertTrue(server.release())
+            clean.assert_called_once()
+            self.assertIsNone(server.profile)
+
     @patch('api.command', return_value={'ok': True, 'result': {}})
     def test_idle_and_ownership(self, command):
         with api.Server(('127.0.0.1', 0), api.Handler) as server:
