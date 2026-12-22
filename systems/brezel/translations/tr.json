@@ -1,0 +1,306 @@
+{
+  "public": {
+    "system_auth": {
+      "login": {
+        "headline": "Tekrar hoş geldiniz",
+        "text": "Çalışma alanınız ve sohbetleriniz sizi bekliyor.",
+        "tagline": "Tüm şirketiniz için yapay zekâ."
+      }
+    }
+  },
+  "buttons": {},
+  "notifications": {},
+  "modules": {
+    "views": {
+      "title": "Görünümler",
+      "fields": {
+        "name": "Ad",
+        "code": "Kod"
+      }
+    },
+    "organization_assignments": {
+      "title": "Kuruluş"
+    },
+    "team": {
+      "title": "Ekip"
+    },
+    "ai_agents": {
+      "title": "Yapay zekâ ajanları"
+    },
+    "clients": {
+      "title": "Sistem ayarları",
+      "fields": {
+        "title": "Başlık",
+        "logo": "Logo",
+        "language": "Dil",
+        "description": "Açıklama",
+        "mail_host": "Sunucu",
+        "mail_port": "Bağlantı noktası",
+        "mail_username": "Kullanıcı adı",
+        "mail_password": "Şifre",
+        "mail_encryption": "Şifreleme",
+        "mail_from_address": "Gönderen adresi",
+        "mail_from_name": "Gönderen adı",
+        "mail_footer": "E-posta alt bilgisi"
+      },
+      "choice": {
+        "mail_encryption": {
+          "tls": "TLS",
+          "ssl": "SSL",
+          "none": "Hiçbiri (tavsiye edilmez)"
+        }
+      }
+    },
+    "users": {
+      "title": "Kullanıcılar",
+      "fields": {
+        "name": "Ad",
+        "avatar": "Profil resmi",
+        "email": "E-posta",
+        "password": "Şifre",
+        "status": "Durum",
+        "agent_status": "Ajan durumu",
+        "actor_type": "Tip",
+        "availability": "Kullanılabilirlik",
+        "roles": "Roller"
+      },
+      "choice": {
+        "status": {
+          "active": "Etkin",
+          "inactive": "Etkin değil"
+        },
+        "agent_status": {
+          "active": "Etkin",
+          "inactive": "Etkin değil"
+        },
+        "actor_type": {
+          "human": "İnsan",
+          "ai": "Yapay zekâ"
+        },
+        "availability": {
+          "available": "Müsait",
+          "busy": "Meşgul",
+          "unavailable": "Müsait değil"
+        }
+      },
+      "tabs": {
+        "profile": "Profil",
+        "agent": "Ajan",
+        "assistant": "Asistan",
+        "assistant_advanced": "Gelişmiş",
+        "capabilities": "Yetenekler",
+        "rights_and_tech": "Haklar ve teknoloji",
+        "channels": "Kanallar"
+      },
+      "headlines": {
+        "profile": "Profil",
+        "agent": "Ajan",
+        "rights": "Yetkiler",
+        "channels": "Kanallar"
+      }
+    },
+    "dashboard": {
+      "title": "Kontrol paneli"
+    },
+    "cases": {
+      "title": "Kararlar"
+    },
+    "todos": {
+      "title": "Görevler",
+      "tabs": {
+        "board": "Pano",
+        "list": "Liste"
+      },
+      "fields": {
+        "title": "Başlık",
+        "details": "Ayrıntılar",
+        "assignee": "Sorumlu",
+        "status": "Durum",
+        "priority": "Öncelik",
+        "due_at": "Son tarih",
+        "decision": "Karar",
+        "waits_for": "Beklenen",
+        "requested_by": "Talep eden",
+        "lease": "Yetkiler",
+        "result": "Sonuç",
+        "agent_run_id": "Ajan çalıştırması",
+        "source_key": "Kaynak",
+        "trace": "İz"
+      },
+      "choice": {
+        "status": {
+          "proposed": "Onay bekleniyor",
+          "open": "Açık",
+          "in_progress": "Devam ediyor",
+          "waiting": "Beklenen",
+          "done": "Tamamlandı",
+          "failed": "Başarısız",
+          "cancelled": "İptal edildi"
+        },
+        "priority": {
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        }
+      }
+    },
+    "agent_schedules": {
+      "title": "Ajan zamanlamaları",
+      "fields": {
+        "name": "Ad",
+        "agent_owner": "Ajan",
+        "enabled": "Etkin",
+        "objective": "Talimat",
+        "schedule_preset": "Sıklık",
+        "cron_expression": "Özel zaman (cron)",
+        "timezone": "Saat dilimi",
+        "remember_runs": "Önceki sonuçları göz önünde bulundurun",
+        "quiet_replies": "Yenilik yoksa bildirim gönderme",
+        "next_run_at": "Sonraki çalıştırma",
+        "last_dispatched_at": "Son başlatma",
+        "last_skipped_at": "Son atlama",
+        "last_run_id": "Son çalıştırma",
+        "last_error": "Son hata"
+      },
+      "choice": {
+        "schedule_preset": {
+          "hourly": "Her saat başı",
+          "daily": "Her gün saat 09:00’da",
+          "weekdays": "Hafta içi her gün saat 09:00’da",
+          "weekly": "Her pazartesi saat 09:00’da",
+          "monthly": "Her ayın ilk günü saat 09:00’da",
+          "custom": "Özel zaman (cron)"
+        }
+      },
+      "help": {
+        "agent_owner": "Kendi kullanıcı hesabınız kişisel ajanınızı başlatır. Bir yapay zekâ ajanı için “Yapay zekâ” türündeki kullanıcı hesabını seçin.",
+        "objective": "Ajanın her seferde aldığı tam talimat. Sonuç, programı oluşturan kişinin sohbetinde görünür.",
+        "schedule_preset": "Başka bir zaman için \"Özel zaman (cron)\" seçin.",
+        "cron_expression": "Yalnızca “Özel zaman” için: dakika saat gün ay haftanın günü. Örnekler: \"30 7 * * *\" = her gün 07:30, \"0 8 * * 1-5\" = hafta içi 08:00, \"0 17 * * 5\" = cuma günleri 17:00.",
+        "timezone": "IANA saat dilimi, ör. Europe/Berlin.",
+        "remember_runs": "Ajanın her çalıştırmada göreceği önceki sonuç sayısı. 0: Hava durumu veya hatırlatmalar gibi görevlerde her seferinde sıfırdan başlar. 3 ila 10: Haber özetleri gibi tekrardan kaçınılması veya değişikliklerin fark edilmesi gereken görevler içindir. En fazla 10.",
+        "quiet_replies": "Bir çalıştırmanın yeni veya alakalı bir şeyi olmadığında, ajan size haber vermeden sonucunu sohbete yazar. Kapalı: her çalıştırma sizi bilgilendirir."
+      },
+      "headlines": {
+        "task": "Talimat",
+        "timing": "Zamanlama",
+        "status": "Durum"
+      }
+    },
+    "professions": {
+      "title": "Meslekler"
+    },
+    "skills": {
+      "title": "Beceriler"
+    },
+    "playbook": {
+      "title": "Uygulama kılavuzu"
+    },
+    "departments": {
+      "headlines": {
+        "channels": "Kanallar"
+      }
+    },
+    "channels": {
+      "title": "Kanallar"
+    },
+    "calendars": {
+      "title": "Takvimler",
+      "fields": {
+        "name": "Ad",
+        "color": "Renk",
+        "owner": "Sahibi",
+        "kind": "Kibar",
+        "timezone": "Saat dilimi",
+        "readers": "Okunabilir",
+        "editors": "Düzenle",
+        "holiday_region": "Tatiller (bölge)",
+        "everyone": "Herkes için",
+        "sources": "Kaynaklar",
+        "sources_module": "Kaynak: modül",
+        "sources_field": "Kaynak: tarih alanı",
+        "sources_title": "Kaynak: başlık alanı",
+        "sources_filters": "Kaynak: filtreler",
+        "sources_yearly": "Kaynak: her yıl"
+      },
+      "choice": {
+        "kind": {
+          "personal": "Kişisel",
+          "team": "Standart",
+          "holidays": "Resmi tatiller",
+          "source": "Kaynak"
+        }
+      }
+    },
+    "events": {
+      "title": "Etkinlikler",
+      "fields": {
+        "title": "Başlık",
+        "dates": "Süre",
+        "timezone": "Saat dilimi",
+        "calendar": "Takvim",
+        "location": "Konum",
+        "description": "Açıklama",
+        "recurrence": "Tekrar",
+        "exdates": "Atlanan olaylar",
+        "recurrence_of": "Serinin bir parçası",
+        "recurrence_id": "Serideki orijinal olay",
+        "organizer": "Organizatör",
+        "organizer_email": "Organizatörün e-postası",
+        "attendees": "Katılımcılar",
+        "attendee_user": "Kişi",
+        "attendee_email": "E-posta",
+        "attendee_role": "Katılım",
+        "attendee_status": "Yanıt",
+        "visibility": "Görünürlük",
+        "busy": "Göster",
+        "status": "Durum",
+        "meeting_url": "Online toplantı linki",
+        "uid": "Olay Kimliği",
+        "sequence": "Sürüm",
+        "color": "Renk",
+        "reminders": "Hatırlatıcılar",
+        "reminder_minutes": "Dakikalar önce"
+      },
+      "choice": {
+        "visibility": {
+          "public": "Genel",
+          "private": "Özel"
+        },
+        "busy": {
+          "busy": "Meşgul",
+          "free": "Müsait"
+        },
+        "status": {
+          "confirmed": "Onaylandı",
+          "tentative": "Kesin değil",
+          "cancelled": "İptal edildi"
+        },
+        "attendee_role": {
+          "required": "Gerekli",
+          "optional": "İsteğe bağlı"
+        },
+        "attendee_status": {
+          "needs-action": "Henüz cevap yok",
+          "accepted": "Kabul edildi",
+          "declined": "Reddedildi",
+          "tentative": "Kesin değil"
+        }
+      }
+    }
+  },
+  "widgets": {},
+  "pdf": {},
+  "mails": {},
+  "workflows": {},
+  "calendar": {
+    "events": "Etkinlikler",
+    "employeeBirthdays": "Çalışan doğum günü",
+    "employee_absence": "Devamsızlık",
+    "employee_sick": "Hasta",
+    "employee_vacation": "Tatil",
+    "employee_training": "Eğitim",
+    "employee_overtime_reduction": "Fazla mesai azaltımı",
+    "holidays": "Tatiller"
+  }
+}

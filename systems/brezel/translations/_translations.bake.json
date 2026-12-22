@@ -57,5 +57,17 @@
             "provider": "itIT",
             "data": "${file('translations/it.json')}"
         }
+    },
+    {
+        "resource_translations": "tr",
+        "import": true,
+        "resource": {
+            "identifier": "tr",
+            "code": "tr_TR",
+            "name": "Türkçe",
+            "dir": "ltr",
+            "provider": "trTR",
+            "data": "${file('translations/tr.json')}"
+        }
     }
 ]
