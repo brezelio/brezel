@@ -13,6 +13,6 @@ Die lokal ignorierte `browser.env` aktiviert die Compose-Erweiterung. Zum Abscha
 
 Der Adapter stellt einen Browserplatz bereit. Nach 15 Minuten ohne Aktionen wird der Browser geschlossen. Livebilder und Ping verlängern die Frist nicht. Die API kann bei der nächsten Bildanforderung eine neue Sitzung starten. Shell-Ausführung bleibt lokal. Der Browser hat ein eigenes Docker-Netz mit Internetzugriff; lokale Netze sind nicht wie in der Cloud durch Egress-Regeln geschützt. Nur mit Testkonten verwenden.
 
-SeaweedFS stellt `http://seaweedfs:8333` mit Bucket `brezel-local` intern bereit. Die Erweiterung überschreibt die S3-Konfiguration von App, Workern und Scheduler. Der Standard-Datenträger bleibt unverändert. Browserprofile nutzen bis zur Umstellung der API weiter den bisherigen Playwright-Export. Die lokale Erweiterung allein stellt keine Benutzertrennung für gespeicherte Profile her.
+SeaweedFS stellt `http://seaweedfs:8333` mit Bucket `brezel-local` intern bereit. Die Erweiterung überschreibt die S3-Konfiguration von App, Workern und Scheduler. Wie in der Cloud verwenden Standard- und Systemdatenträger S3 unter `tenancy/tenants/<system-uuid>`. Vor dem ersten Wechsel vorhandene Systemdateien in diesen Prefix kopieren und verifizieren. Browserprofile nutzen bis zur Umstellung der API weiter den bisherigen Playwright-Export. Die lokale Erweiterung allein stellt keine Benutzertrennung für gespeicherte Profile her.
 
 Adaptertest: `bin/compose exec -T browser-api python -B /local/test_api.py`.
