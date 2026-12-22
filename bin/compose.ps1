@@ -33,5 +33,10 @@ if (Test-Path $runtimeOverride) {
     $composeArgs += @('-f', $runtimeOverride)
 }
 
+$browserEnv = Join-Path $projectDir '.brezel-state/browser.env'
+if (Test-Path $browserEnv) {
+    $composeArgs += @('--env-file', (Join-Path $projectDir '.env'), '--env-file', $browserEnv, '-f', (Join-Path $projectDir 'container/browser/compose.yaml'))
+}
+
 & docker @composeArgs @args
 exit $LASTEXITCODE

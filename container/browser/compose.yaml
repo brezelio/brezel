@@ -1,0 +1,77 @@
+x-local-browser: &browser-env
+  AGENT_BROWSER_ENABLED: 'true'
+  AGENT_SANDBOX_SHELL_ENABLED: 'false'
+  AGENT_SANDBOX_URL: http://browser-api:8080
+  AGENT_SANDBOX_TOKEN: ${LOCAL_BROWSER_TOKEN:?}
+  AGENT_SANDBOX_INSTANCE: local
+  S3_BUCKET: brezel-local
+  S3_ACCESS_KEY_ID: brezel-local
+  S3_SECRET_ACCESS_KEY: ${LOCAL_S3_SECRET:?}
+  S3_DEFAULT_REGION: us-east-1
+  S3_USE_PATH_STYLE_ENDPOINT: 'true'
+  S3_ENDPOINT: http://seaweedfs:8333
+
+services:
+  app:
+    environment: *browser-env
+  workers:
+    environment: *browser-env
+  scheduler:
+    environment: *browser-env
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    command: ['mini', '-dir=/data', '-bucket=brezel-local', '-admin.allowInsecureBind=false']
+    environment:
+      AWS_ACCESS_KEY_ID: brezel-local
+      AWS_SECRET_ACCESS_KEY: ${LOCAL_S3_SECRET:?}
+    volumes:
+      - local_s3:/data
+    restart: unless-stopped
+  browser:
+    image: brezel-local-browser
+    build: ../operator/sandbox/browser
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [browser_egress]
+    shm_size: 512m
+    mem_limit: 3g
+    tmpfs:
+      - /tmp:exec
+      - /workspace:uid=1000
+    environment:
+      BROWSERD_SOCKET: /workspace/socket/browserd.sock
+    volumes:
+      - browser_socket:/workspace/socket
+    healthcheck:
+      test: ['CMD', 'brezel-browserd', 'ping']
+      interval: 10s
+      start_interval: 1s
+      start_period: 15s
+    restart: unless-stopped
+  browser-api:
+    image: brezel-local-browser
+    user: '1000:1000'
+    read_only: true
+    command: ['python', '-B', '/local/api.py']
+    depends_on:
+      browser:
+        condition: service_healthy
+    environment:
+      TOKEN: ${LOCAL_BROWSER_TOKEN:?}
+      BROWSERD_SOCKET: /socket/browserd.sock
+    volumes:
+      - browser_socket:/socket:ro
+      - ./container/browser:/local:ro
+    restart: unless-stopped
+
+networks:
+  browser_egress:
+volumes:
+  local_s3:
+  browser_socket:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: uid=1000,gid=1000,mode=0700

@@ -31,6 +31,10 @@ if [ -f "$runtime_override" ]; then
   compose_args+=( -f "$runtime_override" )
 fi
 
+if [ -f "$project_dir/.brezel-state/browser.env" ]; then
+  compose_args+=( --env-file "$project_dir/.env" --env-file "$project_dir/.brezel-state/browser.env" -f "$project_dir/container/browser/compose.yaml" )
+fi
+
 exec docker compose \
   "${compose_args[@]}" \
   "$@"
