@@ -30,4 +30,4 @@ Adaptertest: `bin/compose exec -T browser-api python -B /local/test_api.py`.
 3. In einem neuen Chat mit demselben Agenten dieselbe URL öffnen. Erwartet: „Angemeldet“. Die Testseite prüft Cookie, localStorage und IndexedDB gemeinsam. Ein anderer Benutzer sieht beim ersten Aufruf „Abgemeldet“.
 4. Auf „Abmelden“ klicken. Im nächsten Lauf muss „Abgemeldet“ erhalten bleiben.
 
-Die Testseite ist nur im Docker-Netz des Browsers erreichbar und verwendet keine echten Zugangsdaten.
+Im eigenen Browser ist die Testseite unter `http://127.0.0.1:8765/` erreichbar. Der Agent verwendet `http://browser-test:8765/`. Beide Browser speichern den Testlogin unabhängig voneinander. Die Seite verwendet keine echten Zugangsdaten.

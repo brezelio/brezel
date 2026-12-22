@@ -59,6 +59,8 @@ services:
     user: '1000:1000'
     read_only: true
     command: ['python', '-m', 'http.server', '8765', '-d', '/test']
+    ports:
+      - '127.0.0.1:8765:8765'
     networks: [browser_egress]
     volumes:
       - ./container/browser/fixture.html:/test/index.html:ro
