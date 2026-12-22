@@ -21,6 +21,41 @@
             "provider": "enUS",
             "data": "${file('translations/en.json')}"
         }
+    },
+    {
+        "resource_translations": "es",
+        "import": true,
+        "resource": {
+            "identifier": "es",
+            "code": "es_ES",
+            "name": "Español",
+            "dir": "ltr",
+            "provider": "esES",
+            "data": "${file('translations/es.json')}"
+        }
+    },
+    {
+        "resource_translations": "fr",
+        "import": true,
+        "resource": {
+            "identifier": "fr",
+            "code": "fr_FR",
+            "name": "Français",
+            "dir": "ltr",
+            "provider": "frFR",
+            "data": "${file('translations/fr.json')}"
+        }
+    },
+    {
+        "resource_translations": "it",
+        "import": true,
+        "resource": {
+            "identifier": "it",
+            "code": "it_IT",
+            "name": "Italiano",
+            "dir": "ltr",
+            "provider": "itIT",
+            "data": "${file('translations/it.json')}"
+        }
     }
-    
 ]

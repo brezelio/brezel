@@ -1,0 +1,306 @@
+{
+  "public": {
+    "system_auth": {
+      "login": {
+        "headline": "Bentornato",
+        "text": "Il tuo spazio di lavoro e le tue conversazioni ti aspettano.",
+        "tagline": "IA per tutta la tua azienda."
+      }
+    }
+  },
+  "buttons": {},
+  "notifications": {},
+  "modules": {
+    "views": {
+      "title": "Viste",
+      "fields": {
+        "name": "Nome",
+        "code": "Codice"
+      }
+    },
+    "organization_assignments": {
+      "title": "Organizzazione"
+    },
+    "team": {
+      "title": "Team"
+    },
+    "ai_agents": {
+      "title": "Agenti IA"
+    },
+    "clients": {
+      "title": "Impostazioni di sistema",
+      "fields": {
+        "title": "Titolo",
+        "logo": "Logo",
+        "language": "Lingua",
+        "description": "Descrizione",
+        "mail_host": "Host",
+        "mail_port": "Porta",
+        "mail_username": "Nome utente",
+        "mail_password": "Password",
+        "mail_encryption": "Crittografia",
+        "mail_from_address": "Indirizzo del mittente",
+        "mail_from_name": "Nome del mittente",
+        "mail_footer": "Piè di pagina delle e-mail"
+      },
+      "choice": {
+        "mail_encryption": {
+          "tls": "TLS",
+          "ssl": "SSL",
+          "none": "Nessuno (non consigliato)"
+        }
+      }
+    },
+    "users": {
+      "title": "Utenti",
+      "fields": {
+        "name": "Nome",
+        "avatar": "Immagine del profilo",
+        "email": "E-mail",
+        "password": "Password",
+        "status": "Stato",
+        "agent_status": "Stato dell'agente",
+        "actor_type": "Tipologia",
+        "availability": "Disponibilità",
+        "roles": "Ruoli"
+      },
+      "choice": {
+        "status": {
+          "active": "Attivo",
+          "inactive": "Inattivo"
+        },
+        "agent_status": {
+          "active": "Attivo",
+          "inactive": "Inattivo"
+        },
+        "actor_type": {
+          "human": "L'uomo",
+          "ai": "IA"
+        },
+        "availability": {
+          "available": "Disponibile",
+          "busy": "Occupato",
+          "unavailable": "Non disponibile"
+        }
+      },
+      "tabs": {
+        "profile": "Profilo",
+        "agent": "Agente",
+        "assistant": "Assistente",
+        "assistant_advanced": "Avanzato",
+        "capabilities": "Capacità",
+        "rights_and_tech": "Diritti e tecnologia",
+        "channels": "Canali"
+      },
+      "headlines": {
+        "profile": "Profilo",
+        "agent": "Agente",
+        "rights": "Permessi",
+        "channels": "Canali"
+      }
+    },
+    "dashboard": {
+      "title": "Pannello di controllo"
+    },
+    "cases": {
+      "title": "Decisioni"
+    },
+    "todos": {
+      "title": "Attività",
+      "tabs": {
+        "board": "Bacheca",
+        "list": "Elenco"
+      },
+      "fields": {
+        "title": "Titolo",
+        "details": "Dettagli",
+        "assignee": "Assegnatario",
+        "status": "Stato",
+        "priority": "Priorità",
+        "due_at": "Due",
+        "decision": "Decisione",
+        "waits_for": "In attesa di",
+        "requested_by": "Richiesta da",
+        "lease": "Permessi",
+        "result": "Risultato",
+        "agent_run_id": "Agente scappato.",
+        "source_key": "Fonte",
+        "trace": "Traccia"
+      },
+      "choice": {
+        "status": {
+          "proposed": "In attesa di approvazione",
+          "open": "Apri",
+          "in_progress": "In corso",
+          "waiting": "In attesa di",
+          "done": "Fatto",
+          "failed": "Non riuscito",
+          "cancelled": "Annullamento"
+        },
+        "priority": {
+          "low": "Basso",
+          "medium": "Mezzo",
+          "high": "Alto"
+        }
+      }
+    },
+    "agent_schedules": {
+      "title": "Pianificazione degli agenti",
+      "fields": {
+        "name": "Nome",
+        "agent_owner": "Agente",
+        "enabled": "Attivo",
+        "objective": "Istruzione",
+        "schedule_preset": "Frequenza",
+        "cron_expression": "Tempo personalizzato (cron)",
+        "timezone": "Zona di tempo",
+        "remember_runs": "Considerare i risultati precedenti",
+        "quiet_replies": "Silenzio quando niente è nuovo",
+        "next_run_at": "Prossima corsa",
+        "last_dispatched_at": "Ultimo inizio",
+        "last_skipped_at": "Ultimo saltato",
+        "last_run_id": "Ultimo giro",
+        "last_error": "Ultimo errore"
+      },
+      "choice": {
+        "schedule_preset": {
+          "hourly": "Orario (all'ora)",
+          "daily": "Ogni giorno alle 09:00",
+          "weekdays": "Giorni feriali alle 09:00",
+          "weekly": "Settimanale il lunedì alle 09:00",
+          "monthly": "Il primo giorno del mese alle 09:00",
+          "custom": "Tempo personalizzato (cron)"
+        }
+      },
+      "help": {
+        "agent_owner": "Per un agente IA, scegli il suo utente del tipo \"IA\".",
+        "objective": "Istruzioni complete che l'agente riceve su ogni corsa. Il risultato appare nella chat della persona che ha creato il programma.",
+        "schedule_preset": "Per qualsiasi altra volta scegliere \"Tempo di utilizzo (cron)\".",
+        "cron_expression": "Esempi: \"30 7 * * *\" = giorno 07:30, \"0 8 * * 1-5\" = giorni feriali 08:00, \"0 17 * 5\" = venerdì 17:00.",
+        "timezone": "IANA fuso orario, per esempio Europa/Berlino.",
+        "remember_runs": "Numero di risultati precedenti visibili all’agente a ogni esecuzione. 0: ricominciare da zero, ad esempio per il meteo o i promemoria. Da 3 a 10: per rilevare modifiche o evitare ripetizioni, ad esempio nei riepiloghi delle notizie. Massimo: 10.",
+        "quiet_replies": "Quando una corsa non ha niente di nuovo o pertinente, l'agente scrive il suo risultato alla chat senza avvisarti."
+      },
+      "headlines": {
+        "task": "Istruzione",
+        "timing": "Timing",
+        "status": "Stato"
+      }
+    },
+    "professions": {
+      "title": "Professioni"
+    },
+    "skills": {
+      "title": "Competenze"
+    },
+    "playbook": {
+      "title": "Manuale operativo"
+    },
+    "departments": {
+      "headlines": {
+        "channels": "Canali"
+      }
+    },
+    "channels": {
+      "title": "Canali"
+    },
+    "calendars": {
+      "title": "Calendario",
+      "fields": {
+        "name": "Nome",
+        "color": "Colore",
+        "owner": "Proprietà",
+        "kind": "Tipo...",
+        "timezone": "Zona di tempo",
+        "readers": "Leggi il testo",
+        "editors": "Modifica di maggio",
+        "holiday_region": "Vacanze per (regione)",
+        "everyone": "Per tutti",
+        "sources": "Fonti",
+        "sources_module": "Fonte: modulo",
+        "sources_field": "Fonte: campo data",
+        "sources_title": "Fonte: campo del titolo",
+        "sources_filters": "Fonte: filtri",
+        "sources_yearly": "Fonte: ogni anno"
+      },
+      "choice": {
+        "kind": {
+          "personal": "Personale",
+          "team": "Standard",
+          "holidays": "Giorni festivi",
+          "source": "Fonte"
+        }
+      }
+    },
+    "events": {
+      "title": "Eventi",
+      "fields": {
+        "title": "Titolo",
+        "dates": "Tempo",
+        "timezone": "Zona di tempo",
+        "calendar": "Calendario",
+        "location": "Location",
+        "description": "Descrizione",
+        "recurrence": "Ripeto",
+        "exdates": "Avanzamenti saltati",
+        "recurrence_of": "Parte della serie",
+        "recurrence_id": "Avanzamento originale della serie",
+        "organizer": "Organizzatore",
+        "organizer_email": "E-mail dell'organizzatore",
+        "attendees": "Partecipanti",
+        "attendee_user": "Persona",
+        "attendee_email": "E-mail",
+        "attendee_role": "Partecipazione",
+        "attendee_status": "Risposta",
+        "visibility": "Visibilità",
+        "busy": "Mostrare come",
+        "status": "Stato",
+        "meeting_url": "Collegamento di riunione online",
+        "uid": "ID evento",
+        "sequence": "Versione",
+        "color": "Colore",
+        "reminders": "Remines",
+        "reminder_minutes": "Verbale precedente"
+      },
+      "choice": {
+        "visibility": {
+          "public": "Pubblico",
+          "private": "Privato"
+        },
+        "busy": {
+          "busy": "Occupato",
+          "free": "Gratis"
+        },
+        "status": {
+          "confirmed": "Confermato",
+          "tentative": "Tentativo",
+          "cancelled": "Annullamento"
+        },
+        "attendee_role": {
+          "required": "Obbligatorio",
+          "optional": "Opzionale"
+        },
+        "attendee_status": {
+          "needs-action": "Ancora nessuna risposta",
+          "accepted": "Accettato",
+          "declined": "Declinato",
+          "tentative": "Tentativo"
+        }
+      }
+    }
+  },
+  "widgets": {},
+  "pdf": {},
+  "mails": {},
+  "workflows": {},
+  "calendar": {
+    "events": "Eventi",
+    "employeeBirthdays": "Compleanno dei dipendenti",
+    "employee_absence": "Assenza",
+    "employee_sick": "Si'.",
+    "employee_vacation": "Vacanze",
+    "employee_training": "Formazione",
+    "employee_overtime_reduction": "Riduzione del tempo",
+    "holidays": "Vacanze"
+  }
+}
