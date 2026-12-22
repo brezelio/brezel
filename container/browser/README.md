@@ -17,7 +17,7 @@ SeaweedFS stellt `http://seaweedfs:8333` mit Bucket `brezel-local` intern bereit
 
 ## Native Profile im lokalen Testbetrieb
 
-`AGENT_BROWSER_NATIVE=true` aktiviert im direkten Chat ein Profil pro System, Agent und Benutzer. Alte benannte Profile bleiben unberührt. Für jeden Lauf wird ein eigener Browser geöffnet und beim Laufende geschlossen. Während einer Übernahme bleibt er aktiv. Zeitpläne und Delegation erhalten vorerst keinen Zugriff auf persönliche Profile. `_brezel` bleibt flüchtig.
+`AGENT_BROWSER_NATIVE=true` aktiviert im direkten Chat ein Profil pro System, Agent und Benutzer. Alte benannte Profile bleiben unberührt. Im selben Chat bleiben Browser und Tabs für denselben Agenten und Benutzer zwischen Läufen offen. Nach 15 Minuten Inaktivität, bei Freigabe für einen anderen Chat oder beim geordneten Stoppen des Adapters wird das Profil gesichert. Zeitpläne und Delegation erhalten vorerst keinen Zugriff auf persönliche Profile. `_brezel` bleibt flüchtig.
 
 Der Adapter archiviert maximal 512 MiB Profildaten und lädt das mit AES-GCM verschlüsselte Archiv in einem PUT nach `browser-profiles/`. Nur ein Browserplatz und ein Adapter pro Stack sind zulässig. Die lokale Datei `.brezel-state/browser.env` enthält den Schlüssel `LOCAL_PROFILE_KEY` (32 zufällige Bytes in Hex). Bei bestehenden Installationen den Schlüssel einmal ergänzen und dauerhaft aufbewahren. Änderungen am Schlüssel machen gespeicherte Profile unlesbar. Bei einem harten Abbruch können Änderungen seit dem letzten erfolgreichen Schließen verloren gehen.
 
@@ -26,7 +26,7 @@ Adaptertest: `bin/compose exec -T browser-api python -B /local/test_api.py`.
 ## Testablauf im Agentenchat
 
 1. `http://browser-test:8765/` über `browser_open` öffnen, „Testanmeldung“ anklicken und den Status prüfen. Den Lauf abschließen lassen.
-2. Optional bei inaktivem Browser `bin/compose up -d --force-recreate --no-deps browser browser-api` ausführen.
+2. Im selben Chat per `browser_snapshot` prüfen, dass die Seite noch offen ist. Für einen erzwungenen Kaltstart ohne aktive Läufe zuerst `bin/compose stop browser-api` ausführen, die erfolgreiche Sicherung prüfen und dann `bin/compose up -d --force-recreate --no-deps browser browser-api` ausführen.
 3. In einem neuen Chat mit demselben Agenten dieselbe URL öffnen. Erwartet: „Angemeldet“. Die Testseite prüft Cookie, localStorage und IndexedDB gemeinsam. Ein anderer Benutzer sieht beim ersten Aufruf „Abgemeldet“.
 4. Auf „Abmelden“ klicken. Im nächsten Lauf muss „Abgemeldet“ erhalten bleiben.
 
