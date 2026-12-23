@@ -69,6 +69,8 @@ class Server(HTTPServer):
             return command(data)
         args = data.get('args', {})
         identifier = args.pop('native_profile', None)
+        # Local archives use the adapter's own key. Never forward a cloud grant to the browser.
+        args.pop('transfer', None)
         args.pop('native', None)
         if self.profile:
             return protocol.error('busy', 'Close the previous browser first')

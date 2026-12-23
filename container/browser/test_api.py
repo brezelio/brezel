@@ -9,6 +9,14 @@ import api
 
 
 class BrowserTest(unittest.TestCase):
+    @patch('api.Profile')
+    @patch('api.command', return_value={'ok': True, 'result': {'native': True}})
+    def test_transfer_credentials_never_reach_browser(self, command, profile):
+        with api.Server(('127.0.0.1', 0), api.Handler) as server:
+            server.dispatch({'command': 'start', 'args': {'native_profile': 'a' * 64, 'transfer': {'key': 'private'}}})
+            profile.return_value.restore.assert_called_once_with(required=False)
+            command.assert_called_once_with({'command': 'start', 'args': {'native': True}})
+
     @patch('api.clean')
     @patch('api.command', return_value={'ok': True, 'result': {}})
     def test_failed_save_blocks_commands_until_retry(self, command, clean):

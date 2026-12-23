@@ -1,6 +1,5 @@
 x-local-browser: &browser-env
   AGENT_BROWSER_ENABLED: 'true'
-  AGENT_BROWSER_NATIVE: 'true'
   AGENT_SANDBOX_SHELL_ENABLED: 'false'
   AGENT_SANDBOX_URL: http://browser-api:8080
   AGENT_SANDBOX_TOKEN: ${LOCAL_BROWSER_TOKEN:?}
