@@ -1,0 +1,26 @@
+[
+  {
+    "resource_entity": "profession_kab_page_builder",
+    "depends_on": "resource_module.professions",
+    "policy": "detach",
+    "resource": {
+      "module": "professions",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "KAB.page – Website-Redakteur/in",
+        "key": "kab-page-builder",
+        "description": "Erstellt und pflegt Websites über die externe KAB.page-API. Benötigt einen als Geheimnis hinterlegten API-Schlüssel mit der API-Adresse inklusive Mandant.",
+        "execution_profile": "networked",
+        "active": true,
+        "skills": [
+          "${resource_entity.skill_kab_page_builder}",
+          "${resource_entity.skill_brezel_api_client}"
+        ],
+        "toolkits": [
+          "shell",
+          "secrets"
+        ]
+      }
+    }
+  }
+]

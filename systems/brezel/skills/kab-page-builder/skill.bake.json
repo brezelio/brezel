@@ -1,0 +1,43 @@
+[
+  {
+    "resource_entity": "skill_kab_page_builder",
+    "depends_on": "resource_module.skills",
+    "policy": "detach",
+    "resource": {
+      "module": "skills",
+      "client": "${resource_client.global}",
+      "fields": {
+        "name": "KAB.page – Page Builder",
+        "key": "kab-page-builder",
+        "description": "Erstellt und pflegt Websites in KAB.page: Seiten, Layouts, Abschnitte, Menüs, Medien und Vorschauen. Veröffentlicht nur auf ausdrücklichen Wunsch. Benötigt zusätzlich den Skill „Externe Brezel-Instanz (API)“ (brezel-api-client).",
+        "category": "brezel",
+        "instructions": "${file('skills/kab-page-builder/SKILL.md')}",
+        "source": "https://gitlab.kiwis-and-brownies.de/kibro/openclaw-skills/-/tree/66164ba/skills/kab-page-builder",
+        "active": true,
+        "requirements": [
+          "shell",
+          "secrets",
+          "network"
+        ],
+        "files": [
+          {
+            "path": "references/api-quickstart.md",
+            "content": "${file('skills/kab-page-builder/references/api-quickstart.md')}"
+          },
+          {
+            "path": "references/domain-model.md",
+            "content": "${file('skills/kab-page-builder/references/domain-model.md')}"
+          },
+          {
+            "path": "references/wizard.md",
+            "content": "${file('skills/kab-page-builder/references/wizard.md')}"
+          },
+          {
+            "path": "references/workflows.md",
+            "content": "${file('skills/kab-page-builder/references/workflows.md')}"
+          }
+        ]
+      }
+    }
+  }
+]
