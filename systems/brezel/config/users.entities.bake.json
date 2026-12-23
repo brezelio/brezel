@@ -4,6 +4,7 @@
     "policy": "detach",
     "resource": {
       "module": "users",
+      "hidden": true,
       "client": "${resource_client.global}",
       "root": true,
       "fields": {
