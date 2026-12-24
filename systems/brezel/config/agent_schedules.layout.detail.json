@@ -39,6 +39,18 @@
                   }
                 },
                 {
+                  "type": "widget",
+                  "options": {
+                    "widget": "schedule_target",
+                    "module": "agent_schedules",
+                    "dynamic_height": true,
+                    "show_in": [
+                      "module.create",
+                      "module.edit"
+                    ]
+                  }
+                },
+                {
                   "type": "field_group",
                   "options": {
                     "fields": [

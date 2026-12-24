@@ -155,6 +155,7 @@
         "cron_expression": "Tiempo personalizado (crón)",
         "timezone": "Zona horaria",
         "remember_runs": "Considerar resultados anteriores",
+        "group_target": "Enviar resultados a",
         "quiet_replies": "Silencio cuando nada es nuevo",
         "next_run_at": "Siguiente carrera",
         "last_dispatched_at": "Último comienzo",

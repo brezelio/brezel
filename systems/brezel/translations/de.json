@@ -155,6 +155,7 @@
         "cron_expression": "Eigene Zeit (Cron)",
         "timezone": "Zeitzone",
         "remember_runs": "Frühere Ergebnisse berücksichtigen",
+        "group_target": "Ergebnisse senden an",
         "quiet_replies": "Still bei Nullnummern",
         "next_run_at": "Nächster Lauf",
         "last_dispatched_at": "Zuletzt gestartet",

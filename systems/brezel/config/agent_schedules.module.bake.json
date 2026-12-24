@@ -86,6 +86,10 @@
           }
         },
         {
+          "identifier": "group_target",
+          "type": "text"
+        },
+        {
           "identifier": "quiet_replies",
           "type": "checkbox",
           "options": {

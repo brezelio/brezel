@@ -155,6 +155,7 @@
         "cron_expression": "Özel zaman (cron)",
         "timezone": "Saat dilimi",
         "remember_runs": "Önceki sonuçları göz önünde bulundurun",
+        "group_target": "Sonuçları gönder",
         "quiet_replies": "Yenilik yoksa bildirim gönderme",
         "next_run_at": "Sonraki çalıştırma",
         "last_dispatched_at": "Son başlatma",

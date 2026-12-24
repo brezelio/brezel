@@ -154,6 +154,7 @@
         "cron_expression": "Custom time (cron)",
         "timezone": "Time zone",
         "remember_runs": "Consider earlier results",
+        "group_target": "Send results to",
         "quiet_replies": "Quiet when nothing's new",
         "next_run_at": "Next run",
         "last_dispatched_at": "Last started",

@@ -155,6 +155,7 @@
         "cron_expression": "Heure personnalisée (cron)",
         "timezone": "Fuseau horaire",
         "remember_runs": "Examiner les résultats antérieurs",
+        "group_target": "Envoyer les résultats à",
         "quiet_replies": "Calme quand rien n'est nouveau",
         "next_run_at": "Prochain tirage",
         "last_dispatched_at": "Dernière mise en route",
