@@ -70,7 +70,8 @@ class Server(HTTPServer):
         args = data.get('args', {})
         identifier = args.pop('native_profile', None)
         # Local archives use the adapter's own key. Never forward a cloud grant to the browser.
-        args.pop('transfer', None)
+        transfer = args.pop('transfer', None) or {}
+        archive = transfer.get('group_archive') if isinstance(transfer, dict) else None
         args.pop('native', None)
         if self.profile:
             return protocol.error('busy', 'Close the previous browser first')
@@ -78,8 +79,11 @@ class Server(HTTPServer):
             return command(data)
         if not isinstance(identifier, str) or not re.fullmatch('[a-f0-9]{64}', identifier):
             return protocol.error('invalid', 'Invalid profile')
+        if archive is not None and (not isinstance(archive, str) or not re.fullmatch(
+                r'browser-profiles/[a-zA-Z0-9-]+/' + identifier + r'\.tar\.gz\.enc', archive)):
+            return protocol.error('invalid', 'Invalid group archive')
         try:
-            profile = Profile(identifier)
+            profile = Profile(identifier, archive)
             profile.restore(required=args.pop('require_archive', False))
         except Exception as exc:
             logging.error('Profile restore failed: %s', type(exc).__name__)

@@ -22,8 +22,8 @@ def clean():
 
 
 class Profile:
-    def __init__(self, identifier):
-        self.key = f'browser-profiles/{identifier}.tar.gz.enc'
+    def __init__(self, identifier, archive=None):
+        self.key = archive or f'browser-profiles/{identifier}.tar.gz.enc'
         self.bucket = os.environ['S3_BUCKET']
         self.s3 = boto3.client('s3', endpoint_url=os.environ['S3_ENDPOINT'], region_name='us-east-1',
                                config=Config(connect_timeout=3, read_timeout=20, retries={'max_attempts': 2}))
