@@ -23,7 +23,7 @@ export async function runLogsCommand(args: string[]): Promise<number> {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)
         return 1
       }
-      return await runComposeCommandInteractive(["logs", "-f", "app", "vite", "workers", "scheduler", "deps", "node_deps", "mariadb", "openbao"])
+      return await runComposeCommandInteractive(["logs", "-f", "app", "vite", "workers", "scheduler", "deps", "node_deps", "mariadb", "runtime-db", "openbao"])
     case "app":
       if (rest.length > 0) {
         console.error(`Usage: brezel logs <${validTargets.join("|")}>`)

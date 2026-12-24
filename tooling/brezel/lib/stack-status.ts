@@ -13,7 +13,7 @@ export type StackStatus = {
   detail: string
 }
 
-const runtimeServices = ["mariadb", "openbao", "app", "workers", "scheduler", "vite"] as const
+const runtimeServices = ["mariadb", "runtime-db", "openbao", "app", "workers", "scheduler", "vite"] as const
 
 export function readStackStatus(): StackStatus {
   const result = runComposeCommandCaptured(["ps", "--all", "--format", "json"])
