@@ -1,167 +1,147 @@
-# Netzwerkzugänge und MCP-Client
+# Implementierungsroadmap: Netzwerkzugänge und MCP-Client
 
-Konzeptentwurf für Brezel Cloud. Die Phasen sind getrennt abnehmbar. Ziel ist,
-dass ein Agent über ein privates Netz ausgewählte Werkzeuge eines entfernten
-MCP-Servers nutzen kann. HTTP-Workflows und SSH profitieren unabhängig von MCP.
+Stand 24.12.2026 · Planung abgeschlossen, Umsetzung offen. Die Pakete innerhalb einer Phase sind in
+Arbeitsreihenfolge aufgeführt. Phase 1 ist eigenständig nutzbar. Phase 3 verwendet Phase 1 und benötigt
+Phase 2 für den privaten Tailscale-Abnahmetest. Phase 4 baut auf Phase 3 auf.
 
-## Phase 1 – Optionale Netzwerkzugänge, HTTP und SSH
+## Entscheidungen in den jeweiligen Repositories
 
-Im Tresor erhält der Typ **Netzwerkzugang** die Varianten HTTP(S)-Proxy und
-SOCKS5. Konfiguration: Name, Proxy-Host und Port, optionale Authentifizierung,
-erlaubte Zielhosts und Ports. Zugangsdaten schützt der Secret Broker. Kein
-Klartextzugriff für Agenten, keine Verkettung von Netzwerkzugängen.
+| Repository | ADR | Vertrag |
+| --- | --- | --- |
+| api | `docs/adr/0122-optionale-netzwerkzugaenge.md` | Tresor, HTTP, SSH und Auswahl des Netzwerkwegs |
+| api | `docs/adr/0123-mcp-verbindungen-fuer-agenten.md` | MCP-Client, Zuweisung und Sichtbarkeit |
+| operator | `docs/adr/0018-tailscale-auf-abruf.md` | Isolation und Lebenszyklus |
+| spa | `docs/adr/0017-netzwerkzugaenge-und-mcp-werkzeuge.md` | Bedienung, Herkunft und Status |
 
-Bei unterstützten Zugangsdaten gibt es eine optionale Referenz:
+## Für alle Pakete
 
-> **Netzwerkzugang** · Direkt (Standard)
->
-> Öffentliche Dienste erreichst du in der Regel direkt. Wähle für private
-> Dienste oder einen vorgeschriebenen Proxy einen Netzwerkzugang aus.
+- [ ] Generisches Verhalten in `api` und `spa`. Deklarationen in `brezel/systems/brezel` und
+  `runtime/template/systems/__SYSTEM__` synchron halten. Bakery-Seeds ohne echte Secrets ermöglichen.
+  Rollen, Feldrechte, Menüs, Übersetzungen und mobile Bedienung je Änderung prüfen.
+- [ ] CI führt die echte Fachlogik mit simulierten externen Grenzen aus. Keine zusätzlichen Proxy-, SSH-,
+  MCP- oder OAuth-Dienste, Docker-Daemons, Cluster, Testnetze, Tailnet-Zugänge oder Modellaufrufe erforderlich.
+  Bestehende Testdatenbanken bleiben unverändert. Transportaufrufe und Fehler mit Fakes aufzeichnen.
+- [ ] Pro Paket passende Tests, Lint und Build prüfen. Bei Ressourcenänderungen Bakery-Plan und Apply,
+  bei Workflows zusätzlich Load prüfen. Generierte Typen nur regenerieren. Keine Rollouts im Rahmen des Plans.
 
-Neben der Auswahl: „Neu anlegen“ und „Verbindung testen“. Der Test trennt
-Erreichbarkeit des Proxys, Zielverbindung und Anmeldung. Keine sensiblen
-Werte in Diagnose, Audit oder Modellkontext. Die Auswahl erscheint nur, wenn
-der konkrete Verbraucher sie durchsetzen kann. Für HTTP ohne Zugangsdaten
-kann die Verbindung selbst einen autorisierten Netzwerkzugang festlegen.
+## Phase 1 – HTTP und SSH über vorhandene Proxys
 
-### Verbindungsregeln
+### 1.1 Tresor und Auswahl des Netzwerkwegs · api → spa → brezel/runtime
 
-- Keine Auswahl bedeutet direkt. Bei mehreren Secrets einer HTTP-Anfrage
-  zählen alle expliziten Vorgaben einschließlich der Verbindung. Genau ein
-  eindeutiger Zugang gilt für die Anfrage. Widersprüche vor Versand ablehnen.
-  Sämtliche Zielbindungen der Secrets bleiben wirksam.
-- Eine gelöschte, gesperrte oder unerreichbare Referenz ist ein Fehler.
-  Löschen bei bestehenden Verwendungen verhindern; kein stiller Direktzugriff.
-- Rechte für Auswahl, Nutzung und Bearbeitung über Brezel-Rollen und bestehende
-  Tresorprüfungen durchsetzen. Nutzung einer gebundenen Verbindung erlaubt
-  keine freie Wahl von Zielen oder Proxys.
-- Proxy-Adresse selbst gegen unzulässige interne Ziele prüfen. Cluster-Dienste,
-  Metadaten und lokale Verwaltungsendpunkte schützen. Private Zielnamen über
-  den vorgesehenen Zugang auflösen. Zielbeschränkungen auch am Netzübergang
-  durchsetzen; fremde Proxys müssen vertrauenswürdig sein. TLS prüfen.
-- Kein globaler Worker-Proxy. Vorhandene externe Proxys direkt verwenden;
-  parallele Aufrufe haben eigene Verbindungen und Anmeldedaten.
+- [ ] `SecretDriverRegistry`, `SecretsCapability` und Broker um `network_access` mit HTTP(S) und SOCKS5
+  erweitern. Host, Port und optionale Anmeldung validieren, keine Verkettung oder Klartextausgabe an Agenten.
+  Referenz bei unterstützten HTTP- und SSH-Zugangsdaten ergänzen. Unveränderte Bestandsdaten bleiben direkt.
+- [ ] Zuerst Tests für keine, eine, mehrfach gleiche und widersprüchliche Vorgaben schreiben. Alle beteiligten
+  Secret- und Rollenprüfungen vor Versand. Gesperrte, fehlende oder unerreichbare Referenz: Fehler ohne
+  Direktversuch. Verwendete Zugänge vor versehentlichem Löschen schützen. Keine prozessweiten Proxy-Variablen.
+- [ ] Optionale Auswahl, Neuanlage und Verbindungstest nach SPA-ADR 0017 je funktionierendem Verbraucher
+  freischalten. Diagnosen und Audit auf geheime URLs, Tokens und Proxy-Passwörter prüfen.
 
-### Verbraucher und Abnahme
+### 1.2 HTTP · api, spa
 
-- HTTP: `WorkflowApiHttp` und `WorkflowSecretInjection` berücksichtigen alle
-  Secret-Referenzen. Zielprüfung bei Weiterleitungen erhalten. Für bestehendes
-  HTTP-OAuth auch Token-Austausch und Refresh berücksichtigen; bei externem
-  Identitätsanbieter dessen Ziel separat autorisieren. Öffentliche URL-Prüfungen
-  für direkte Zugriffe beibehalten.
-- SSH: `AgentSshSessionManager` öffnet für Hostschlüsselprüfung und SSH/SFTP
-  denselben Verbindungsweg per SOCKS5 oder HTTP CONNECT, sofern der Proxy den
-  Port erlaubt. phpseclib akzeptiert offene Streams. Vertrauen bleibt an das
-  tatsächliche SSH-Ziel gebunden. Auch Upload und Download testen.
-- Datenbanken: `GetSecretTool` gibt für `database` derzeit Werte zurück.
-  Vor einem Auswahlfeld braucht es einen kontrollierten Verbraucher oder einen
-  zielgebundenen Tunnel mit Laufzeitbegrenzung und korrekter TLS-Identität.
-  Separater Prüfpunkt, keine Voraussetzung für Phase 2.
-- Abnahme: direkte Bestandsfälle, nur per Proxy erreichbare HTTP- und SSH-Ziele,
-  abgewiesener Hostschlüssel, falsche Proxy-Anmeldung, widersprüchliche Secrets,
-  gesperrtes Ziel, Widerruf sowie Ausfall ohne Direktzugriff testen.
+- [ ] `WorkflowApiHttp`, `WorkflowSecretInjection` und HTTP-Transport zusammenführen: Vorgaben aus URI,
+  Headern, Query, Body und OAuth vor Versand auflösen. Bei HTTP ohne Secrets explizite Auswahl ermöglichen.
+  Bestehende Workflow-Fakes dürfen weiterhin keine Secrets abrufen.
+- [ ] Remote-DNS, TLS, Proxy-Anmeldung, Redirects und Bindung an erlaubte Secret-Hosts testen. Direkte
+  öffentliche URL-Prüfung erhalten. Bestehendes HTTP-OAuth einschließlich Austausch und Refresh prüfen;
+  abweichende Identitätsanbieter separat an die konfigurierte Identität binden.
 
-## Phase 2 – Tailscale und lokaler Betrieb
+### 1.3 SSH/SFTP · api
 
-Vorlage `gitlab/.tailscale.gitlab-ci.yml`: offizielles Image, Userspace,
-SOCKS5, MagicDNS, eigener Hostname, Tags, ephemere vorab genehmigte Anmeldung.
-Nach `/healthz` folgt ein echter Zieltest. CI-spezifische Tags und automatische
-Wiederholung ganzer Jobs entfallen. Kein privilegierter Container oder TUN.
+- [ ] `AgentSshSessionManager` für Hostschlüsselprüfung und Anmeldung denselben Weg verwenden lassen.
+  SOCKS5 oder HTTP CONNECT zum SSH-Ziel öffnen und Stream an phpseclib übergeben. Ablehnung des Ports,
+  abweichenden Hostschlüssel, Upload, Download, Timeout und Schließen inklusive Fehlerpfade testen.
 
-- Der Operator startet bei Bedarf einen isolierten Pod pro Instanz und
-  Netzwerkzugang. Gleichzeitige erste Anfragen starten ihn nur einmal.
-  Alle berechtigten Nutzer dieses Zugangs teilen die Tailnet-Geräteidentität.
-  Unterschiedliche ACL-Identitäten benötigen getrennte Netzwerkzugänge.
-- Nur autorisierte Aufrufe dürfen den Proxy erreichen. Den nackten SOCKS-Port
-  nicht im Cluster veröffentlichen. Ziel und Port kontrollieren, Tailnet-Grants
-  einschränken, vorhandene NetworkPolicies für Worker beibehalten. Vor dem Bau
-  klären, wie der Broker kurzlebige Anmeldeschlüssel sicher bereitstellt, ohne
-  dauerhafte OAuth-Secrets in Pod-Spezifikationen abzulegen.
-- Während aktiver SSH-Sitzungen oder HTTP-Streams bleibt der Pod verfügbar.
-  Nach letzter Nutzung zunächst zehn Minuten Leerlauf vorsehen. Abstürze über
-  auslaufende Nutzungsreservierungen abfangen. Bei Widerruf sofort sperren und
-  beenden; bei Konfigurationswechsel keine alten Verbindungen weiterverwenden.
-  Den Pod aktiv entfernen. Die ephemere Tailscale-Registrierung räumt separat auf.
+**Abnahme:** Alte öffentliche Aufrufe bleiben unverändert. HTTP und SSH verwenden denselben Zugang mit
+getrennten Anmeldedaten. Tests belegen, dass bei Konflikt oder Ausfall kein direkter Versuch stattfindet.
 
-### Testen mit `bin/brezel serve` (ab Phase 1)
+## Phase 2 – Tailscale lokal und in der Cloud
 
-Optionales Compose-Profil `network-test` nach dem Muster `db-explore` über
-`tooling/brezel` integrieren, einschließlich stop, restart und teardown.
-HTTP- und SOCKS5-Testproxy verbinden das Testnetz mit einem separaten internen
-Netz für HTTP-, SSH- und später MCP-Testserver. App und Worker haben keinen
-direkten Weg dorthin. Keine veröffentlichten Proxy-Ports. Standardstart ohne
-Zusatzdienste. Tests mit echten Netzwerkaufrufen ergänzen die Workflow-Fakes.
+### 2.1 Gemeinsames Verhalten · api, operator, brezel
 
-Für Tailscale ein separates freiwilliges Profil mit dediziertem Test-Tailnet
-und lokal bereitgestellten Secrets. Ein fester Compose-Dienst genügt für den
-Transporttest. Keine Docker-Socket-Freigabe an die Anwendung. Parallelstart,
-Mandantentrennung, Leerlauf, Rotation und Bereinigung zusätzlich am Operator
-und in einer isolierten Cluster-Testinstanz abnehmen.
+- [ ] Tailscale-Variante mit OAuth-Secret und Tags ergänzen. Alle erlaubten Tailnet-Ziele ergeben sich aus
+  den Tailscale-ACLs/Grants. Nur den Hinweis aus SPA-ADR 0017 zeigen. Keine zweite Liste in Brezel.
+- [ ] Vor dem Containerbau mit einem kleinen Versuch klären: Wie erreicht ausschließlich der autorisierte
+  Aufruf seinen Proxy? Wie erhält der Container einen einmaligen Schlüssel ohne dauerhafte OAuth-Daten?
+  Isolation von lokalen Verwaltungsdiensten, Cluster und anderen Zugängen nachweisen. Bei fehlender Isolation
+  keine Freigabe. Schnittstelle für Anfordern, Bereitmeldung, Freigabe und Widerruf festhalten.
+- [ ] Vorlage `gitlab/.tailscale.gitlab-ci.yml`: Userspace, ephemerer Node, Tags, MagicDNS, SOCKS5,
+  Healthcheck und echter Zieltest. Mit simulierter Uhr und Containerverwaltung Parallelstart, aktive
+  Langzeitverbindungen, zehn Minuten Leerlauf, Absturz, Rotation und Widerruf testen.
 
-## Phase 3 – MCP-Verbindungen und Agenten
+### 2.2 Lokale Laufzeit · brezel
 
-Eigene Core-Capability mit Menüeintrag, Bakery-Konfiguration, Rollen,
-Übersetzungen und mobiler Ansicht. Lokales System und Runtime-Template synchron
-halten. Brezel ist MCP-Client für Streamable HTTP einschließlich SSE-Antworten.
-Zunächst gemeinsame Identität: ohne Anmeldung, Bearer, API-Key-Header, Basic
-oder geheimer Endpunkt im Tresor. Netzwerkzugang wie in Phase 1 übernehmen.
+- [ ] Ein einfaches `bin/brezel serve` ermöglicht echte Zugänge ohne Schalter, Testprofil oder vorab
+  gestarteten Tailscale-Dienst. Erst der erste Zugriff startet einen Container pro System und Zugang.
+  Externe Proxys direkt verwenden. Keine Docker-Socket-Freigabe an App oder Worker.
+- [ ] Als erste Variante die laufende Host-CLI in `tooling/brezel/commands/serve.ts` zur Steuerung prüfen.
+  Nur fest vorgegebene Containerparameter erlauben. Interaktiven Start, Neustart, stop, teardown und
+  verwaiste Container nach CLI-Abbruch berücksichtigen. Docker-Aufrufe in CLI-Tests simulieren.
 
-### Werkzeuge zuweisen
+### 2.3 Cluster · operator, runtime
 
-- Verbindung: vollständiger synchronisierter Werkzeugkatalog mit Suche, Status,
-  Einzelheiten und Verwendungen. Serverweite Obergrenze je Werkzeug: gesperrt,
-  nur nach Rückfrage oder erlaubt. Neue und wesentlich geänderte Werkzeuge
-  bleiben bis zur Prüfung gesperrt.
-- Beruf und Agent (Tab „Fähigkeiten“): Verbindung wählen, einzelne Werkzeuge
-  zuweisen, Herkunft und effektive Rechte anzeigen. Direkte und geerbte
-  Auswahlen addieren sich. Bei mehreren Freigaben gilt die strengste Rückfrage.
-  Explizite Sperre am Agenten hat Vorrang. „Nicht zugewiesen“ ist keine Sperre.
-  Rollen, Tresorberechtigungen und serverweite Grenzen gelten immer.
-- Verwaltung: Katalog lesen, definierte Rechte weitergeben und Werkzeuge nutzen
-  sind getrennte Berechtigungen. Die Verwaltungswerkzeuge für Anlage und Änderung
-  liefern dieselben Informationen und prüfen dieselben Regeln wie die UI.
-  Ein Management-Agent darf ohne Ausführungsrecht im freigegebenen Katalog suchen,
-  Details lesen und innerhalb seiner Delegationsrechte zuweisen. Kein Zugriff
-  auf Secrets, keine Selbstaufwertung über Berufe oder Unteragenten. Auswirkungen
-  auf weitere Mitglieder vor Änderungen am Beruf anzeigen.
-- Ein eindeutiger Auftrag erlaubt im delegierten Umfang direktes Speichern.
-  Bei unklarem Umfang Änderungen vorschlagen und nachfragen. Ein Auftrag zur
-  Einrichtung ersetzt keine Freigabe zur späteren Ausführung. Änderungen mit
-  Akteur, Ziel und Differenz protokollieren.
+- [ ] Isolierten Pod nach Operator-ADR 0018 anfordern und bereinigen. Keine pauschale Lockerung der
+  NetworkPolicies. Gleiche fachliche Lebenszyklustests wie lokal mit simuliertem Kubernetes-Client.
 
-### Werkzeugauswahl zur Laufzeit
+**Abnahme:** Zwei gleichzeitige Verwendungen teilen einen Node. Ein zweiter Zugang bleibt isoliert. Eine
+ruhende SSH-Sitzung überlebt die Leerlauffrist. Nach Schließen wird aufgeräumt. Bei Widerruf endet die Nutzung
+sofort. Lokaler Standardstart und Cloud bieten dieselbe Bedienung.
 
-1. Im Kontext nur nutzbare Verbindungen mit Kurzbeschreibung und Werkzeuganzahl.
-2. Auf Nachfrage kompakte, durchsuchbare Liste je Verbindung, mit stabiler ID,
-   Kurztext und Freigabestatus. Große Listen seitenweise liefern.
-3. Details und Eingabeschema gezielt für ein oder mehrere Werkzeuge laden.
-4. Beim Aufruf Rechte, aktuelle Definition und Argumente erneut prüfen. Eine
-   Rückfrage an Agent, Verbindung, Werkzeug, Version und Argumente binden.
+## Phase 3 – MCP-Client und Agenten
 
-`AgentToolGrantResolver` und `AgentToolResolver` einbeziehen. Kataloge nach
-Identität trennen, Sitzungen isolieren, alle Ergebnisse als externe Daten
-behandeln und bestehende Ausgabelimits beachten. Keine automatischen Wiederholungen
-unsicherer Schreibvorgänge. Fähigkeiten vermitteln Arbeitsweisen; ein Skill
-verleiht keine Rechte. Kein verpflichtender Home-Assistant-Skill.
+### 3.1 Verbindung und Katalog · api, spa, brezel/runtime
 
-**Abnahme:** Ein Management-Agent kann Dashboard-Lesen und -Bearbeiten finden
-und einem anderen Agenten zuweisen, selbst aber keines davon ausführen. Der
-Zielagent liest über einen privaten MCP-Testserver, fragt vor dem Schreiben nach
-und kann nicht löschen. Bei geändertem Schema oder entzogenen Rechten wird ein
-alter Aufruf abgewiesen. Mit HA-MCP optional an einem Testdashboard prüfen.
+- [ ] MCP-Capability, Modul, Menü und Rollen ausliefern. Gemeinsame Identität: ohne Anmeldung, Bearer,
+  API-Key-Header, Basic oder geheimer Endpunkt im Tresor. Netzwerkweg aus Phase 1 übernehmen.
+- [ ] Streamable HTTP mit JSON und SSE-Antworten, Initialisierung, Versionsaushandlung, Sitzungsende,
+  paginiertem `tools/list` und `tools/call` über aufgezeichnete Protokollbeispiele testen. Zeit- und
+  Größenlimits, ungültige Antworten, Sitzungsverlust und unklare Schreibresultate ohne blindes Wiederholen.
+- [ ] Katalog je Identität synchronisieren. Suche, Schema, Verwendung und Regeln in der Übersicht zeigen.
+  Neue oder wesentlich geänderte Werkzeuge sperren, entfernte unaufrufbar machen. Keine automatische
+  Freigabe durch Serverhinweise oder Wechsel des Endpunkts.
 
-## Phase 4 – MCP-OAuth und persönliche Identitäten
+### 3.2 Zuweisung · api, spa, brezel/runtime
 
-Bestehende OAuth-Infrastruktur um Discovery, PKCE, Ressourcenbindung und passende
-Client-Registrierung erweitern. Anmeldeseite muss im Browser erreichbar sein.
-Token-Austausch, Refresh und Discovery über den autorisierten Netzwerkweg testen.
-Pro Agent persönliche Tresorverbindung ermöglichen. Bei fehlender Anmeldung
-gezielt zur Verbindung auffordern; kein Wechsel auf eine gemeinsame Identität.
+- [ ] `ProfessionsCapability` und `AgentProxyOwnerCapability`: Verbindung, Werkzeugauswahl und optional
+  „Auch den restlichen Katalog sehen“. Direkte und geerbte Auswahl vereinigen, Schalter je Verbindung
+  mit ODER verknüpfen. Herkunft und wirksame Grenzen im Tab „Fähigkeiten“ und im Beruf zeigen.
+- [ ] `AgentToolGrantResolver` und `AgentToolResolver` einbeziehen. Alle vier Fälle aus API-ADR 0123,
+  mehrere Berufe, Entzug, reine Katalogsicht und verborgene Details per direkter ID testen.
+- [ ] Management-Agenten über die bestehenden Entity-Wege anlegen und bearbeiten lassen. Rollenfilter,
+  Feldrechte, Begründung und geltende Freigaben auch im Setup prüfen. Keine eigene Delegationsberechtigung.
+  Test: schreibgeschützte Zuweisung scheitert, erlaubte Fremdzuweisung funktioniert ohne Ausführungsrecht.
+  Mit eingeschränkter Rolle eigene Entity und eigene Berufe gegen Selbstzuweisung prüfen.
+
+### 3.3 Laufzeit · api, spa
+
+- [ ] Kontext: sichtbare Verbindungen mit Kurztext und Anzahl → gefilterte Suche mit Status → gezielte
+  Schemas → Aufruf. Auch reine Katalogsicht auffindbar machen. Prompt-Snapshots prüfen. Externe Texte als
+  Daten behandeln. Subagenten auf die zulässigen konkreten Werkzeuge begrenzen.
+- [ ] Unmittelbar vor Aufruf und nach Rückfragen Rechte, Identität, Schema und Parameter prüfen. Human Input
+  an den konkreten Aufruf binden. Fehler und Aktivität ohne Geheimnisse darstellen.
+
+**Abnahme:** Management-Agent sieht den ganzen Katalog und richtet einen anderen Agenten ein. Er kann selbst
+kein Werkzeug ausführen. Der Zielagent liest ein Dashboard, benötigt zum Schreiben eine Rückfrage und darf
+nicht löschen. Ein Schalterwechsel erweitert nur die Sicht. Automatisiert mit einem simulierten MCP-Server.
+
+## Phase 4 – MCP-OAuth und persönliche Identitäten · api, spa, brezel/runtime
+
+- [ ] Bestehenden OAuth-Ablauf um Discovery, PKCE, Ressourcenbindung und passende Client-Registrierung
+  erweitern. Browser-Erreichbarkeit erklären. Discovery, Austausch und Refresh über den gewählten Weg prüfen.
+- [ ] Persönliche Tresorverbindung je Agent. Getrennte Kataloge, Sessions und Tokens testen. Fehlende oder
+  widerrufene Anmeldung führt zur Aufforderung, niemals zum Wechsel auf ein gemeinsames Konto.
+
+## Optionale manuelle Entwicklungsumgebung (ab 1.2)
+
+Ein separates Compose-Profil kann HTTP- und SOCKS5-Testproxy mit einem privaten Netz für HTTP, SSH und
+später MCP verbinden. App und Worker dürfen die Ziele nicht direkt erreichen. Keine veröffentlichten
+Proxy-Ports. Dieses Labor ist weder für `serve` noch für CI erforderlich. Ein echter Tailnet-Test verwendet
+den normalen Start. Optional mit HA-MCP an einem gesicherten Testdashboard lesen, Änderung freigeben,
+erneut auslesen und zurücksetzen. Kein spezieller Home-Assistant-Skill erforderlich.
 
 ## Further work
 
-- Kontrollierter Datenbankzugriff, Browser und weitere Protokolle.
-- MCP Resources (lesbare Inhalte) und Prompts (abrufbare Vorlagen).
-- stdio-MCP-Server als isolierte Prozesse in Sandboxes.
-- Handeln im Namen des Auftraggebers mit eigener Delegationsregelung.
-- Brezel als MCP-Server: späteres, eigenständiges Vorhaben außerhalb dieses Plans.
+- Datenbankzugriff, Browserprofile und weitere Protokolle.
+- MCP Resources, Prompts und isolierte stdio-MCP-Server in Sandboxes.
+- Handeln im Namen des Auftraggebers.
+- Brezel als MCP-Server ist ein eigenständiges späteres Vorhaben.
