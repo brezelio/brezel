@@ -1,4 +1,5 @@
 .env
+/.tailscale.secret
 vendor
 auth.json
 /composer.lock

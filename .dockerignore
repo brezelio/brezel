@@ -1,5 +1,6 @@
 .DS_Store
 .env
+.tailscale.secret
 .env.local
 storage/logs
 storage/app/tenancy
