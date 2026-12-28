@@ -6,7 +6,7 @@ import { getProjectDir } from "./exec"
 
 export const projectId = createHash("sha256").update(getProjectDir()).digest("hex").slice(0, 20)
 export const nodeLabel = `io.brezel.tailnet.project=${projectId}`
-const image = "tailscale/tailscale:v1.98.10@sha256:cdf5612ded5be1344f1a704b8c5e53496db97376bb533e5e15f141e48bf60cc0"
+const image = "tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
 
 type Docker = (args: string[], input?: string, signal?: AbortSignal) => Promise<string>
 
