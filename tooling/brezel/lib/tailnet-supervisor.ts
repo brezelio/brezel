@@ -32,17 +32,24 @@ export function launchNode(socket: Socket, run = runTailnetNode): void {
   socket.on("error", () => socket.destroy())
   socket.on("close", () => controller.abort())
   socket.setTimeout(5000, () => socket.destroy())
+  socket.setEncoding("utf8")
   let input = ""
   socket.on("data", chunk => {
-    input += chunk.toString("utf8")
+    input += chunk
     if (input.length > 4096) return socket.destroy()
     if (!input.includes("\n")) return
-    if (!/^tskey-auth-[a-zA-Z0-9_-]+\n$/.test(input)) return socket.destroy()
+    let request
+    try {
+      request = JSON.parse(input)
+    } catch {
+      return socket.destroy()
+    }
+    const { key, system } = request ?? {}
+    if (typeof system !== "string" || typeof key !== "string" || !/^tskey-auth-[a-zA-Z0-9_-]+$/.test(key)) return socket.destroy()
     socket.setTimeout(0)
     socket.removeAllListeners("data")
     socket.on("data", () => socket.destroy())
-    const key = input.trimEnd()
-    void run(controller.signal, async () => key, path => socket.write(`${path}\n`)).catch(() => socket.destroy())
+    void run(controller.signal, async () => key, path => socket.write(`${path}\n`), system).catch(() => socket.destroy())
   })
 }
 

@@ -28,13 +28,17 @@ export async function runTailnetNode(
   signal: AbortSignal,
   issueKey: () => Promise<string>,
   ready: (socket: string) => void,
+  system: string,
   docker: Docker = runDocker,
 ): Promise<never> {
   signal.throwIfAborted()
   const uid = process.getuid?.()
   const gid = process.getgid?.()
   if (!uid || gid === undefined) throw new Error("A non-root Unix user is required for Tailscale")
-  const name = `brezel-ts-${randomUUID()}`
+  const uuid = randomUUID()
+  const name = `brezel-ts-${uuid}`
+  const slug = system.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 41).replace(/^-|-$/g, "") || "system"
+  const hostname = `brezel-local-${slug}-${uuid.slice(0, 8)}`
   const dir = await mkdtemp(join(tmpdir(), "brezel-ts-"))
   const cli = [name, "tailscale", "--socket=/run/node/ts.sock"]
   try {
@@ -51,7 +55,7 @@ export async function runTailnetNode(
     signal.throwIfAborted()
     if (!/^tskey-auth-[a-zA-Z0-9_-]+$/.test(key)) throw new Error("Invalid Tailscale key")
     await docker([
-      "exec", "-i", ...cli, "up", "--auth-key=file:/dev/stdin", `--hostname=${name}`,
+      "exec", "-i", ...cli, "up", "--auth-key=file:/dev/stdin", `--hostname=${hostname}`,
       "--shields-up", "--accept-dns", "--timeout=30s",
     ], key, signal)
     const status = JSON.parse(await docker(["exec", ...cli, "status", "--json"], undefined, signal))
