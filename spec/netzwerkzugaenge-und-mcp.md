@@ -1,6 +1,6 @@
 # Implementierungsroadmap: Netzwerkzugänge und MCP-Client
 
-Stand 24.12.2026 · Planung abgeschlossen, Umsetzung offen. Die Pakete innerhalb einer Phase sind in
+Stand 28.12.2026 · Phase 1 abgeschlossen, Phase 2 in Arbeit. Die Pakete innerhalb einer Phase sind in
 Arbeitsreihenfolge aufgeführt. Phase 1 ist eigenständig nutzbar. Phase 3 verwendet Phase 1 und benötigt
 Phase 2 für den privaten Tailscale-Abnahmetest. Phase 4 baut auf Phase 3 auf.
 
@@ -46,7 +46,7 @@ Phase 2 für den privaten Tailscale-Abnahmetest. Phase 4 baut auf Phase 3 auf.
   öffentliche URL-Prüfung erhalten. Bestehendes HTTP-OAuth einschließlich Austausch und Refresh prüfen;
   abweichende Identitätsanbieter separat an die konfigurierte Identität binden.
 
-### 1.3 SSH/SFTP · api
+### 1.3 SSH/SFTP für Agenten · api
 
 - [x] `AgentSshSessionManager` für Hostschlüsselprüfung und Anmeldung denselben Weg verwenden lassen.
   SOCKS5 oder HTTP CONNECT zum SSH-Ziel öffnen und Stream an phpseclib übergeben. Ablehnung des Ports,
@@ -58,6 +58,26 @@ getrennten Anmeldedaten. Tests belegen, dass bei Konflikt oder Ausfall kein dire
 **Prüfstand:** HTTP, HTTPS und SOCKS5 im isolierten Docker-Netz mit simulierter öffentlicher
 Proxy-Adresse; SSH/SFTP über HTTP CONNECT und SOCKS5. OAuth-Anbieter simuliert. Agentenfreigabe
 bis zum Tool und Broker geprüft, kein vollständiger Chatlauf. Mobiler Tresor mit Playwright geprüft.
+
+## Ergänzung – Netzwerkzugänge in Workflows · api, spa
+
+Für jedes Workflow-Element mit ausgehender Verbindung prüfen, welcher Treiber die Verbindung
+öffnet. Im Editor und in der Workflow-JSON denselben optionalen Tresorverweis `network_access_secret`
+wie bei `api/http` verwenden. Ohne Vorgabe gilt der Zugang der Anmeldedaten, sonst die Direktverbindung.
+Bei Konflikt, fehlender Freigabe oder Ausfall abbrechen. Keine Zugangsdaten in Fehlerports oder Logs.
+
+- [x] `api/http`: expliziter Zugang und Übernahme aus den verwendeten Secrets (Phase 1.2).
+- [ ] Als Nächstes `api/sftp`: Der bisherige Aufruf `ssh2_connect()` öffnet selbst eine Verbindung.
+  Für Netzwerkzugänge den verbundenen Stream nutzen, Hostschlüssel vor Anmeldung prüfen und
+  Lesen, Schreiben, Rückgabewerte und Fehlerport testen. Bestehende Direktverbindungen erhalten.
+- [ ] `api/domain*` je Registrar und `api/upload` je Upload-Ziel prüfen. Nur bei durchgängiger
+  Unterstützung einschließlich Anmeldung, Weiterleitungen und Folgeaufrufen die Auswahl anbieten.
+- [ ] `api/imap*`, `api/db` und `api/dns` separat nach Treiberunterstützung planen. `dns_get_record()`
+  nutzt den Systemresolver. Datenbankzugriffe und Mail-OAuth bleiben spätere Arbeitspakete.
+- [ ] Weitere ausgehende Elemente einschließlich externer KI-Treiber nach demselben Maßstab prüfen.
+
+**Abnahme je unterstütztem Element:** Editor und geladene Workflow-JSON ergeben denselben Netzwerkweg.
+CI prüft mit simuliertem Transport die direkte und vermittelte Ausführung sowie Fehler ohne Direktversuch.
 
 ## Phase 2 – Tailscale lokal und in der Cloud
 
