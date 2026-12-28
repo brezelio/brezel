@@ -191,6 +191,9 @@
     "professions": {
       "title": "Métiers"
     },
+    "mcp_connections": {
+      "title": "Connexions MCP"
+    },
     "skills": {
       "title": "Compétences"
     },

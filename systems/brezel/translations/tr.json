@@ -191,6 +191,9 @@
     "professions": {
       "title": "Meslekler"
     },
+    "mcp_connections": {
+      "title": "MCP bağlantıları"
+    },
     "skills": {
       "title": "Beceriler"
     },

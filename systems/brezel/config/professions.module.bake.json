@@ -11,6 +11,7 @@
                     {
                         "identifier": "Professions",
                         "options": {
+                            "mcp": true,
                             "skill_module": "skills"
                         }
                     }

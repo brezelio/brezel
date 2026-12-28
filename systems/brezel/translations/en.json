@@ -190,6 +190,9 @@
     "professions": {
       "title": "Professions"
     },
+    "mcp_connections": {
+      "title": "MCP connections"
+    },
     "skills": {
       "title": "Skills"
     },

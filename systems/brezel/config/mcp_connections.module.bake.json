@@ -1,0 +1,18 @@
+[
+  {
+    "resource_module": "mcp_connections",
+    "depends_on": "resource_module.secrets",
+    "resource": {
+      "identifier": "mcp_connections",
+      "title": "name",
+      "icon": "mdi:connection",
+      "options": {
+        "capabilities": [
+          {
+            "identifier": "Mcp"
+          }
+        ]
+      }
+    }
+  }
+]

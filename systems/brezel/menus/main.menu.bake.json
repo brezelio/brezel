@@ -32,6 +32,7 @@
           "elements": [
             "professions",
             "skills",
+            "mcp_connections",
             "agent_schedules"
           ]
         }

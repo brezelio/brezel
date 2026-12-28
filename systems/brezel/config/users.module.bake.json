@@ -27,6 +27,7 @@
             "options": {
               "auto_provision": true,
               "background_enabled": true,
+              "mcp": true,
               "skill_module": "skills"
             }
           },

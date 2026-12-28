@@ -191,6 +191,9 @@
     "professions": {
       "title": "Berufe"
     },
+    "mcp_connections": {
+      "title": "MCP-Verbindungen"
+    },
     "skills": {
       "title": "Fähigkeiten"
     },
