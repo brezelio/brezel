@@ -113,6 +113,14 @@ sofort. Lokaler Standardstart und Cloud bieten dieselbe Bedienung.
 
 ## Phase 3 – MCP-Client und Agenten
 
+**Stand 28.12.2026:** Verbindungen, signierter Katalog, Auswahl am Agenten und Beruf sowie die vier
+Agentenwerkzeuge sind lokal integriert. Der Transport wurde über einen isolierten HTTP-Proxy gegen
+`tooling/mcp-lab` geprüft (Dashboard lesen, ändern, erneut lesen, Sitzung schließen). Die Tests mit
+simuliertem Transport prüfen unter anderem Entzug, reine Katalogsicht und einmalige Rückfragen.
+Die untenstehenden Punkte bleiben bis zur jeweiligen vollständigen Abnahme offen. Ausstehend sind
+insbesondere die Prüfung mit eingeschränkten Verwaltungsrollen, die Verwendungsübersicht, der gesamte
+Ablauf über Chat und Tresor sowie der Test mit Home Assistant.
+
 ### 3.1 Verbindung und Katalog · api, spa, brezel/runtime
 
 - [ ] MCP-Capability, Modul, Menü und Rollen ausliefern. Gemeinsame Identität: ohne Anmeldung, Bearer,
