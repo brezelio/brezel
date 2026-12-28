@@ -1,3 +1,4 @@
+import { startTailnetSupervisor } from "../lib/tailnet-supervisor"
 import { spawnSync } from "node:child_process"
 import { join } from "node:path"
 import { emitKeypressEvents } from "node:readline"
@@ -78,6 +79,7 @@ export async function runServeCommand(args: string[]): Promise<number> {
 
   let cleanedUp = false
   let inForegroundAction = false
+  const stopTailnet = startTailnetSupervisor()
   const stopWorkerReloadWatcher = startWorkerReloadWatcher()
 
   const cleanup = () => {
@@ -85,6 +87,7 @@ export async function runServeCommand(args: string[]): Promise<number> {
       return
     }
 
+    stopTailnet()
     stopWorkerReloadWatcher()
     clearTerminalAfterDashboard()
     console.log("")

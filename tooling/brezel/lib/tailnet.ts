@@ -1,8 +1,11 @@
-import { randomUUID } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { getProjectDir } from "./exec"
 
+export const projectId = createHash("sha256").update(getProjectDir()).digest("hex").slice(0, 20)
+export const nodeLabel = `io.brezel.tailnet.project=${projectId}`
 const image = "tailscale/tailscale:v1.98.10@sha256:cdf5612ded5be1344f1a704b8c5e53496db97376bb533e5e15f141e48bf60cc0"
 
 type Docker = (args: string[], input?: string, signal?: AbortSignal) => Promise<string>
@@ -37,7 +40,7 @@ export async function runTailnetNode(
   try {
     // Let Docker finish creating the container before attempting removal on cancellation.
     await docker([
-      "run", "--detach", "--rm", "--name", name, "--user", `${uid}:${gid}`,
+      "run", "--detach", "--rm", "--name", name, "--label", nodeLabel, "--user", `${uid}:${gid}`,
       "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--log-driver=none",
       "--tmpfs", "/tmp:rw,noexec,nosuid,nodev", "--mount", `type=bind,src=${dir},dst=/run/node`,
       "--entrypoint", "tailscaled", image, "--tun=userspace-networking", "--state=mem:",

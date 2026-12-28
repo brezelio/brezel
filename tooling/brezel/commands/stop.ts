@@ -1,3 +1,4 @@
+import { removeTailnetNodes } from "../lib/tailnet-supervisor"
 import { runComposeCommandStreamingCaptured } from "../lib/compose"
 import { buildCommandOutput } from "../lib/output"
 import { assertNoArgs } from "../lib/validation"
@@ -7,6 +8,7 @@ export async function runStopCommand(args: string[]): Promise<number> {
     return 1
   }
 
+  removeTailnetNodes()
   console.log("Stopping the local Brezel Docker stack")
 
   const result = await runComposeCommandStreamingCaptured(["stop"], {

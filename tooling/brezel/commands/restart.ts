@@ -1,3 +1,4 @@
+import { removeTailnetNodes } from "../lib/tailnet-supervisor"
 import { runComposeCommandStreamingCaptured } from "../lib/compose"
 import { buildCommandOutput } from "../lib/output"
 import { assertNoArgs } from "../lib/validation"
@@ -19,6 +20,7 @@ export async function restartStack(options: RestartOptions = {}): Promise<number
   const mirrorStdout = options.mirrorStdout ?? true
   const mirrorStderr = options.mirrorStderr ?? true
 
+  removeTailnetNodes()
   const steps: Array<{ title: string, args: string[] }> = [
     { title: "Stopping stack", args: ["down", "--remove-orphans"] },
     { title: "Starting stack", args: ["up", "-d", "--remove-orphans"] },

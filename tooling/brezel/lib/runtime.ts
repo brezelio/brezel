@@ -1,3 +1,4 @@
+import { brokerDirectory } from "./tailnet-supervisor"
 import { ensureLocalBaoToken } from "./env"
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -132,9 +133,12 @@ async function findFreePort(start: number, allocated: Set<number>): Promise<numb
 }
 
 function buildComposeRuntimeOverride(state: RuntimeState): string {
+  const dir = brokerDirectory()
+  const mounts = dir ? ["    volumes:", `      - ${yamlString(`${dir}:/run/brezel-net:ro`)}`] : []
   const lines = [
     "services:",
     "  app:",
+    ...mounts,
     "    environment:",
     `      APP_URL: ${yamlString(state.urls.api)}`,
     `      BREZEL_BROTCAST_HOST: ${yamlString(`ws.${state.system}.localhost`)}`,
@@ -142,7 +146,9 @@ function buildComposeRuntimeOverride(state: RuntimeState): string {
     `      BREZEL_BROTCAST_SCHEME: ${yamlString("http")}`,
     "    ports:",
     `      - ${yamlString(`${state.ports.api}:8081`)}`,
+    ...(dir ? ["  scheduler:", ...mounts] : []),
     "  workers:",
+    ...mounts,
     "    ports:",
     `      - ${yamlString(`${state.ports.ws}:8086`)}`,
     "  vite:",

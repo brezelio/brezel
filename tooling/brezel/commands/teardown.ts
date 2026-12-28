@@ -1,3 +1,4 @@
+import { removeTailnetNodes } from "../lib/tailnet-supervisor"
 import { existsSync, readdirSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { createInterface } from "node:readline"
@@ -23,6 +24,7 @@ export async function runTeardownCommand(args: string[]): Promise<number> {
     return 1
   }
 
+  removeTailnetNodes()
   console.log("Tearing down the local Brezel Docker stack, its volumes, and its local images")
   const exitCode = runComposeCommand(["down", "-v", "--rmi", "local", "--remove-orphans"], { profiles: ["db-explore"] })
 
