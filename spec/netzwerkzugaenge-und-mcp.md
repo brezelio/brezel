@@ -28,32 +28,36 @@ Phase 2 für den privaten Tailscale-Abnahmetest. Phase 4 baut auf Phase 3 auf.
 
 ### 1.1 Tresor und Auswahl des Netzwerkwegs · api → spa → brezel/runtime
 
-- [ ] `SecretDriverRegistry`, `SecretsCapability` und Broker um `network_access` mit HTTP(S) und SOCKS5
+- [x] `SecretDriverRegistry`, `SecretsCapability` und Broker um `network_access` mit HTTP(S) und SOCKS5
   erweitern. Host, Port und optionale Anmeldung validieren, keine Verkettung oder Klartextausgabe an Agenten.
   Referenz bei unterstützten HTTP- und SSH-Zugangsdaten ergänzen. Unveränderte Bestandsdaten bleiben direkt.
-- [ ] Zuerst Tests für keine, eine, mehrfach gleiche und widersprüchliche Vorgaben schreiben. Alle beteiligten
+- [x] Zuerst Tests für keine, eine, mehrfach gleiche und widersprüchliche Vorgaben schreiben. Alle beteiligten
   Secret- und Rollenprüfungen vor Versand. Gesperrte, fehlende oder unerreichbare Referenz: Fehler ohne
   Direktversuch. Verwendete Zugänge vor versehentlichem Löschen schützen. Keine prozessweiten Proxy-Variablen.
-- [ ] Optionale Auswahl, Neuanlage und Verbindungstest nach SPA-ADR 0017 je funktionierendem Verbraucher
+- [x] Optionale Auswahl, Neuanlage und Verbindungstest nach SPA-ADR 0017 je funktionierendem Verbraucher
   freischalten. Diagnosen und Audit auf geheime URLs, Tokens und Proxy-Passwörter prüfen.
 
 ### 1.2 HTTP · api, spa
 
-- [ ] `WorkflowApiHttp`, `WorkflowSecretInjection` und HTTP-Transport zusammenführen: Vorgaben aus URI,
+- [x] `WorkflowApiHttp`, `WorkflowSecretInjection` und HTTP-Transport zusammenführen: Vorgaben aus URI,
   Headern, Query, Body und OAuth vor Versand auflösen. Bei HTTP ohne Secrets explizite Auswahl ermöglichen.
   Bestehende Workflow-Fakes dürfen weiterhin keine Secrets abrufen.
-- [ ] Remote-DNS, TLS, Proxy-Anmeldung, Redirects und Bindung an erlaubte Secret-Hosts testen. Direkte
+- [x] Remote-DNS, TLS, Proxy-Anmeldung, Redirects und Bindung an erlaubte Secret-Hosts testen. Direkte
   öffentliche URL-Prüfung erhalten. Bestehendes HTTP-OAuth einschließlich Austausch und Refresh prüfen;
   abweichende Identitätsanbieter separat an die konfigurierte Identität binden.
 
 ### 1.3 SSH/SFTP · api
 
-- [ ] `AgentSshSessionManager` für Hostschlüsselprüfung und Anmeldung denselben Weg verwenden lassen.
+- [x] `AgentSshSessionManager` für Hostschlüsselprüfung und Anmeldung denselben Weg verwenden lassen.
   SOCKS5 oder HTTP CONNECT zum SSH-Ziel öffnen und Stream an phpseclib übergeben. Ablehnung des Ports,
   abweichenden Hostschlüssel, Upload, Download, Timeout und Schließen inklusive Fehlerpfade testen.
 
 **Abnahme:** Alte öffentliche Aufrufe bleiben unverändert. HTTP und SSH verwenden denselben Zugang mit
 getrennten Anmeldedaten. Tests belegen, dass bei Konflikt oder Ausfall kein direkter Versuch stattfindet.
+
+**Prüfstand:** HTTP, HTTPS und SOCKS5 im isolierten Docker-Netz mit simulierter öffentlicher
+Proxy-Adresse; SSH/SFTP über HTTP CONNECT und SOCKS5. OAuth-Anbieter simuliert. Agentenfreigabe
+bis zum Tool und Broker geprüft, kein vollständiger Chatlauf. Mobiler Tresor mit Playwright geprüft.
 
 ## Phase 2 – Tailscale lokal und in der Cloud
 
