@@ -26,6 +26,7 @@ test("only stdin receives the key and the private socket is removed on exit", as
   expect(calls[0]).toContain("--read-only")
   expect(calls[0]).toContain("--cap-drop=ALL")
   expect(calls[1]).toContain("--auth-key=file:/dev/stdin")
+  expect(calls[1]).toContain("--accept-routes")
   expect(calls[1].find(arg => arg.startsWith("--hostname="))).toMatch(/^--hostname=brezel-local-brezel-test-[a-f0-9]{8}$/)
 })
 

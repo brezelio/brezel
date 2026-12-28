@@ -56,7 +56,7 @@ export async function runTailnetNode(
     if (!/^tskey-auth-[a-zA-Z0-9_-]+$/.test(key)) throw new Error("Invalid Tailscale key")
     await docker([
       "exec", "-i", ...cli, "up", "--auth-key=file:/dev/stdin", `--hostname=${hostname}`,
-      "--shields-up", "--accept-dns", "--timeout=30s",
+      "--shields-up", "--accept-dns", "--accept-routes", "--timeout=30s",
     ], key, signal)
     const status = JSON.parse(await docker(["exec", ...cli, "status", "--json"], undefined, signal))
     if (status.BackendState !== "Running" || !Array.isArray(status.TailscaleIPs) || !status.TailscaleIPs.length) {
