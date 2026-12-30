@@ -155,6 +155,8 @@
         "cron_expression": "Tempo personalizzato (cron)",
         "timezone": "Zona di tempo",
         "remember_runs": "Considerare i risultati precedenti",
+        "inbox_channel": "Canale dei risultati pianificati",
+        "inbox_only": "Solo posta in arrivo (senza chat)",
         "group_target": "Invia risultati a",
         "quiet_replies": "Silenzio quando niente è nuovo",
         "next_run_at": "Prossima corsa",

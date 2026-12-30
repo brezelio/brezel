@@ -1,6 +1,7 @@
 [
   {
     "resource_module": "agent_schedules",
+    "depends_on": "resource_module.channels",
     "resource": {
       "identifier": "agent_schedules",
       "title": "name",
@@ -83,6 +84,35 @@
             "default": 0,
             "rules": "nullable|integer|min:0|max:10",
             "help": true
+          }
+        },
+        {
+          "identifier": "inbox_channel",
+          "type": "select",
+          "options": {
+            "references": "channels",
+            "pre_filters": [
+              {
+                "column": "type",
+                "operator": "=",
+                "value": "schedule"
+              },
+              {
+                "column": "receive_enabled",
+                "operator": "=",
+                "value": true
+              }
+            ]
+          }
+        },
+        {
+          "identifier": "inbox_only",
+          "type": "checkbox",
+          "options": {
+            "default": false,
+            "recipes": {
+              "frontend_disabled": "!this.inbox_channel"
+            }
           }
         },
         {

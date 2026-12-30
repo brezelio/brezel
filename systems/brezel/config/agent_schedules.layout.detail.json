@@ -59,7 +59,9 @@
                       "enabled",
                       "objective",
                       "remember_runs",
-                      "quiet_replies"
+                      "quiet_replies",
+                      "inbox_channel",
+                      "inbox_only"
                     ],
                     "show_in": [
                       "module.edit",

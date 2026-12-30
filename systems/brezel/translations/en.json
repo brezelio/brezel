@@ -154,6 +154,8 @@
         "cron_expression": "Custom time (cron)",
         "timezone": "Time zone",
         "remember_runs": "Consider earlier results",
+        "inbox_channel": "Schedule result channel",
+        "inbox_only": "Inbox only (no chat)",
         "group_target": "Send results to",
         "quiet_replies": "Quiet when nothing's new",
         "next_run_at": "Next run",

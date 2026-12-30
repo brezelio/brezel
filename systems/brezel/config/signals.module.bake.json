@@ -5,7 +5,7 @@
     "resource": {
       "identifier": "signals",
       "title": "signal_identifier",
-      "icon": "mdi:radar",
+      "icon": "mdi:inbox-outline",
       "options": {
         "capabilities": [
           {
