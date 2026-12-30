@@ -156,7 +156,7 @@
         "timezone": "Zeitzone",
         "remember_runs": "Frühere Ergebnisse berücksichtigen",
         "inbox_channel": "Kanal für Zeitplanergebnisse",
-        "inbox_only": "Nur Eingang (kein Chat)",
+        "inbox_only": "Nur Postfach (kein Chat)",
         "group_target": "Ergebnisse senden an",
         "quiet_replies": "Still bei Nullnummern",
         "next_run_at": "Nächster Lauf",
