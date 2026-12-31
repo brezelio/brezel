@@ -134,7 +134,15 @@ async function findFreePort(start: number, allocated: Set<number>): Promise<numb
 
 function buildComposeRuntimeOverride(state: RuntimeState): string {
   const dir = brokerDirectory()
-  const mounts = dir ? ["    volumes:", `      - ${yamlString(`${dir}:/run/brezel-net:ro`)}`] : []
+  const mounts = dir ? [
+    "    volumes:",
+    "      - type: bind",
+    `        source: ${yamlString(dir)}`,
+    "        target: /run/brezel-net",
+    "        read_only: true",
+    "        bind:",
+    "          create_host_path: false",
+  ] : []
   const lines = [
     "services:",
     "  app:",

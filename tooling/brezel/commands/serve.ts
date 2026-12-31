@@ -1,4 +1,4 @@
-import { startTailnetSupervisor } from "../lib/tailnet-supervisor"
+import { brokerDirectory, startTailnetSupervisor } from "../lib/tailnet-supervisor"
 import { spawnSync } from "node:child_process"
 import { join } from "node:path"
 import { emitKeypressEvents } from "node:readline"
@@ -51,6 +51,8 @@ export async function runServeCommand(args: string[]): Promise<number> {
   }
 
   if (!skipStackStart) {
+    // Validate the bind source before stopping a running stack.
+    brokerDirectory()
     console.log("Cleaning up any existing Docker stack for this project")
     runCompose(["down", "--remove-orphans"], { profiles: ["db-explore"] })
 

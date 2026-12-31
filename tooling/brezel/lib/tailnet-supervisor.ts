@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs"
 import { createServer, type Socket } from "node:net"
-import { tmpdir } from "node:os"
+import { homedir, tmpdir } from "node:os"
 import { join } from "node:path"
 import { getProjectDir } from "./exec"
 import { runTailnetNode, nodeLabel, projectId } from "./tailnet"
@@ -10,11 +10,12 @@ const project = getProjectDir()
 
 export function brokerDirectory(): string | null {
   if (process.platform !== "linux" || !process.getuid?.()) return null
-  const dir = join(tmpdir(), `brezel-net-${projectId}`)
+  // Docker may restart before the CLI after a reboot. A bind source in /tmp can then be recreated as root.
+  const dir = join(homedir(), ".local", "state", "brezel", `net-${projectId}`)
   mkdirSync(dir, { recursive: true, mode: 0o700 })
   const stat = lstatSync(dir)
   if (!stat.isDirectory() || stat.uid !== process.getuid() || (stat.mode & 0o077)) {
-    throw new Error("Unsafe local network access directory")
+    throw new Error(`Unsafe local network access directory: ${dir} (expected owner UID ${process.getuid()} and mode 0700)`)
   }
   return dir
 }

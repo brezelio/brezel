@@ -1,10 +1,27 @@
 import { expect, test } from "bun:test"
 import { once } from "node:events"
-import { mkdtempSync, rmSync } from "node:fs"
+import { chmodSync, lstatSync, mkdtempSync, rmSync } from "node:fs"
 import { connect, createServer } from "node:net"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { launchNode } from "./tailnet-supervisor"
+
+test.skipIf(process.platform !== "linux" || !process.getuid?.())("broker uses private persistent storage and rejects unsafe permissions", () => {
+  const home = mkdtempSync(join(tmpdir(), "broker-test-"))
+  try {
+    const run = () => Bun.spawnSync([process.execPath, "--no-env-file", "-e",
+      'import {brokerDirectory} from "./tailnet-supervisor"; console.log(brokerDirectory())',
+    ], { cwd: import.meta.dir, env: { ...process.env, HOME: home, TMPDIR: home } })
+    const dir = run().stdout.toString().trim()
+    expect(dir.startsWith(join(home, ".local/state/brezel/"))).toBe(true)
+    expect(lstatSync(dir).mode & 0o777).toBe(0o700)
+    expect(run().stdout.toString().trim()).toBe(dir)
+    chmodSync(dir, 0o755)
+    expect(run().stderr.toString()).toContain("Unsafe local network access directory")
+  } finally {
+    rmSync(home, { recursive: true, force: true })
+  }
+})
 
 test("host launcher rejects OAuth secrets and cancels the node when its private connection closes", async () => {
   const dir = mkdtempSync(join(tmpdir(), "launch-test-"))
